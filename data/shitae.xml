@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+	<mime-type type="application/x-shitae">
+		<comment>Shitae design</comment>
+		<comment xml:lang="pt_BR">Desenho do Shitae</comment>
+		<sub-class-of type="text/plain"/>
+		<icon name="shitae"/>
+		<glob pattern="*.shitae"/>
+	</mime-type>
+</mime-info>

@@ -5,7 +5,7 @@ use std::rc::Rc;
 
 use gpui::{
     AnyElement, App, AppContext, Div, InteractiveElement, IntoElement, MouseButton, ParentElement,
-    SharedString, StatefulInteractiveElement, Styled, Window, div, rgb,
+    Point, SharedString, StatefulInteractiveElement, Styled, Window, div, rgb,
 };
 use shitae_doc::expr::{self, Scope};
 use shitae_doc::{Content, Document, Kind, Node, StyleOp, Value};
@@ -13,6 +13,7 @@ use shitae_doc::{Content, Document, Kind, Node, StyleOp, Value};
 use crate::apply::apply_ops;
 use crate::components::ComponentRegistry;
 use crate::drag::{DragPayload, DragPreview};
+use crate::scroll::{ScrollPositions, visible_origin};
 use crate::theme::ShitaeTheme;
 
 /// The drawn view, and what went wrong while drawing it (an out-of-range index in a
@@ -49,6 +50,8 @@ pub struct DesignHooks {
     pub drop_hover: Option<String>,
     /// The project's Rust components, when a launcher runs Shitae; empty draws placeholders.
     pub components: ComponentRegistry,
+    /// Keep one across frames, or a mark on a scrolled node is drawn out of place.
+    pub scroll: ScrollPositions,
 }
 
 /// The violet of mockup 03: a value that comes from props, not from the design.
@@ -230,7 +233,11 @@ impl Walk<'_> {
             .iter()
             .flat_map(|child| self.node(child))
             .collect();
-        let mut element = element.children(children);
+        self.instance += 1;
+        let element_id = SharedString::from(format!("canvas-{}-{}", node.id, self.instance));
+        // GPUI keeps hover and scroll position by id; without one hover sticks or never
+        // shows, and nothing scrolls.
+        let mut element = element.children(children).id(element_id.clone());
         if let Some(on_select) = &self.hooks.on_select {
             let on_select = on_select.clone();
             let id = node.id.clone();
@@ -261,23 +268,27 @@ impl Walk<'_> {
                 }
             });
         }
-        if !marks.is_empty() {
-            element = element.relative().children(marks);
+        // Tracked even without a mark, so that one put on an already scrolled node fits.
+        let mut origin = Point::default();
+        if node.scrolls() && self.hooks.on_select.is_some() {
+            let handle = self.hooks.scroll.handle(&element_id);
+            origin = visible_origin(&handle);
+            element = element.track_scroll(&handle);
         }
-        self.instance += 1;
+        if !marks.is_empty() {
+            element = element.relative().children(
+                marks
+                    .into_iter()
+                    .map(|mark| mark.left(origin.x).top(origin.y)),
+            );
+        }
         let id = node.id.clone();
-        let element_id = SharedString::from(format!("canvas-{}-{}", node.id, self.instance));
         let Some(on_drop) = self.hooks.on_drop.clone() else {
-            // GPUI keeps the hover state by id; without one the style sticks or never shows.
-            if !node.hover.is_empty() {
-                return Some(element.id(element_id).into_any_element());
-            }
             return Some(element.into_any_element());
         };
         Some(
             element
                 .on_drop(move |payload: &DragPayload, window, cx| on_drop(payload, &id, window, cx))
-                .id(element_id)
                 .on_drag(DragPayload::Node(node.id.clone()), |payload, _, _, cx| {
                     cx.new(|_| DragPreview::of(payload))
                 })

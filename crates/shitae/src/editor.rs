@@ -5,17 +5,18 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime};
 
 use gpui::{Context, FocusHandle, KeyDownEvent, Window, actions};
+use shitae_doc::typed_text::typed_content;
 use shitae_doc::{
     Content, Document, EditCommand, EditHistory, FixtureSet, Kind, Value, apply_command,
     check_document,
 };
-use shitae_render::{ComponentRegistry, DragPayload, ShitaeTheme};
+use shitae_render::{ComponentRegistry, DragPayload, ScrollPositions, ShitaeTheme};
 
 use crate::log::log_event;
 use crate::placement::{DropAt, drop_command};
 use crate::recovery::{RecoveredEdits, RecoveryFile};
 
-actions!(shitae, [Undo, Redo, Save]);
+actions!(shitae, [Undo, Redo, Save, Open]);
 
 /// How often the files are checked for changes made by another program.
 const POLL_INTERVAL: Duration = Duration::from_millis(200);
@@ -69,6 +70,8 @@ pub struct Editor {
     /// During a canvas drag: the innermost node under the pointer, its area, and the pointer
     /// position it was measured at.
     pub drop_hover: Option<(String, f32, (f32, f32))>,
+    /// Where the scrolling nodes of the canvas are scrolled to.
+    pub canvas_scroll: ScrollPositions,
     /// Which style the inspector edits: the base (`None`) or one variant of the selection.
     pub style_target: Option<usize>,
     /// The text field being typed into, if any; keys go there instead of to shortcuts.
@@ -97,7 +100,20 @@ fn read(path: &Path) -> Result<String, String> {
     std::fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))
 }
 
+/// A design without examples is drawn with one that has no values; nothing is written for it.
+fn read_fixtures(path: &Path) -> Result<String, String> {
+    match path.try_exists() {
+        Ok(false) => Ok(FixtureSet::STARTER.to_owned()),
+        _ => read(path),
+    }
+}
+
 impl Editor {
+    /// Another design, in a window of its own: this one stays, unsaved edits included.
+    pub fn open_another(&mut self, _: &Open, _: &mut Window, cx: &mut Context<Self>) {
+        crate::start::open_start(None, self.components.clone(), self.theme.clone(), cx);
+    }
+
     pub fn new(
         document_path: PathBuf,
         fixtures_path: PathBuf,
@@ -127,6 +143,7 @@ impl Editor {
             editing: None,
             style_target: None,
             drop_hover: None,
+            canvas_scroll: ScrollPositions::default(),
             fixture_index: 0,
             mode: Mode::Design,
             theme,
@@ -173,7 +190,7 @@ impl Editor {
                 Ok((document, text))
             })
             .and_then(|(document, source)| {
-                let text = read(&self.fixtures_path)?;
+                let text = read_fixtures(&self.fixtures_path)?;
                 let fixtures = FixtureSet::from_ron(&text)
                     .map_err(|error| format!("{}: {error}", self.fixtures_path.display()))?;
                 Ok((document, source, fixtures, text))
@@ -333,7 +350,7 @@ impl Editor {
                 let document = self.document.as_ref()?;
                 let current = document.nodes().into_iter().find(|n| n.id == node)?;
                 let content = match &current.kind {
-                    Kind::Text(Content::Bind(_)) => Content::Bind(edit.buffer),
+                    Kind::Text(Content::Bind(_)) => typed_content(document, &node, &edit.buffer),
                     _ => Content::Literal(edit.buffer),
                 };
                 Some(EditCommand::SetKind {

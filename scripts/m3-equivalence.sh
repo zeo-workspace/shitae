@@ -3,7 +3,8 @@
 # the generated code (right) are drawn by crates/shitae-equiv on a private Xvfb display
 # (never the operator's), and the two halves must match pixel for pixel. Then the same for
 # the M5 example (examples/question-card-project/), whose option rows are a Rust component:
-# the interpreter calls it through a registry, the generated code calls it directly.
+# the interpreter calls it through a registry, the generated code calls it directly. Last,
+# examples/message_list.shitae (margins, limits, scrolling), at rest and after the wheel.
 #
 # Guards against a vacuous pass: each half must hold a drawing (many colors, not a blank
 # cell), and two different fixtures must NOT match (the comparison can see a difference).
@@ -36,6 +37,10 @@ target/debug/shitae-gen "${project}/question_card.shitae" --check \
 	--out crates/shitae-equiv/src/generated/question_card_project.rs \
 	--fixtures-out crates/shitae-equiv/src/generated/question_card_project_fixtures.rs \
 	--view-module super::question_card_project
+target/debug/shitae-gen examples/message_list.shitae --check \
+	--out crates/shitae-equiv/src/generated/message_list.rs \
+	--fixtures-out crates/shitae-equiv/src/generated/message_list_fixtures.rs \
+	--view-module super::message_list
 
 work="$(mktemp -d)"
 pids=()
@@ -52,6 +57,18 @@ sleep 1
 : >"${out}/harness.log"
 : >"${out}/results.txt"
 failed=0
+
+# scroll_both — the same wheel steps over the list and the tags of each half.
+wheel=""
+scroll_both() {
+	local left
+	for left in 35 535; do
+		DISPLAY="${display}" xdotool mousemove "$((left + 100))" 120 click --repeat 2 5
+		DISPLAY="${display}" xdotool mousemove "$((left + 100))" 238 click --repeat 2 7
+	done
+	DISPLAY="${display}" xdotool mousemove 990 690
+	sleep 0.5
+}
 
 # shot <fixture> <file stem> [--components] — draw one fixture of "${document}", screenshot,
 # cut out the two cells. The crop
@@ -74,6 +91,7 @@ shot() {
 		waited=$((waited + 1))
 	done
 	sleep 1.5
+	[[ -z "${wheel}" ]] || scroll_both
 	DISPLAY="${display}" import -window root "${out}/${stem}.png"
 	kill "${app}"
 	wait "${app}" 2>/dev/null || true
@@ -113,12 +131,12 @@ suite() {
 	done
 
 	# The comparison must be able to fail: two fixtures that differ must not compare equal.
-	control="$(differing "${work}/${prefix}default-left.png" "${work}/${prefix}hovered-left.png")"
+	control="$(differing "${work}/${prefix}${names[0]}-left.png" "${work}/${prefix}${names[1]}-left.png")"
 	if [[ "${control}" == "0" ]]; then
-		echo "${label}control (default vs hovered): 0 differing pixels -> BROKEN, the test cannot see a difference" | tee -a "${out}/results.txt"
+		echo "${label}control (${names[0]} vs ${names[1]}): 0 differing pixels -> BROKEN, the test cannot see a difference" | tee -a "${out}/results.txt"
 		failed=1
 	else
-		echo "${label}control (default vs hovered): ${control} differing pixels -> the test sees differences" | tee -a "${out}/results.txt"
+		echo "${label}control (${names[0]} vs ${names[1]}): ${control} differing pixels -> the test sees differences" | tee -a "${out}/results.txt"
 	fi
 }
 
@@ -126,4 +144,21 @@ suite "" ""
 document="${project}/question_card.shitae"
 fixtures="${project}/question_card.fixtures.ron"
 suite "component-" "component " --components
+
+document="examples/message_list.shitae"
+fixtures="examples/message_list.fixtures.ron"
+names=("fits" "scrolls" "compact")
+suite "messages-" "messages " --messages
+wheel="yes"
+names=("scrolls" "compact")
+suite "messages-wheel-" "messages after the wheel " --messages
+for name in "${names[@]}"; do
+	moved="$(differing "${work}/messages-${name}-left.png" "${work}/messages-wheel-${name}-left.png")"
+	if [[ "${moved}" == "0" ]]; then
+		echo "messages ${name}: the wheel moved nothing -> BROKEN" | tee -a "${out}/results.txt"
+		failed=1
+	else
+		echo "messages ${name}: the wheel moved ${moved} pixels" | tee -a "${out}/results.txt"
+	fi
+done
 exit "${failed}"

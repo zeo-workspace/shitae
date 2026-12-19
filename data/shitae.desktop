@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Shitae
+GenericName=Interface Designer
+GenericName[pt_BR]=Designer de Interfaces
+Comment=Draw GPUI screens and get the Rust code
+Comment[pt_BR]=Desenhe telas GPUI e receba o código Rust
+Exec=shitae %f
+Icon=shitae
+Terminal=false
+StartupNotify=false
+StartupWMClass=shitae
+Categories=Development;GUIDesigner;
+MimeType=application/x-shitae;
+Keywords=GPUI;Zed;Rust;UI;design;

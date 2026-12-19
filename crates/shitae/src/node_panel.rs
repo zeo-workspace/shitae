@@ -6,6 +6,7 @@ use gpui::{
     StatefulInteractiveElement, Styled, div, px, rgb,
 };
 use shitae_doc::edit::parent_of;
+use shitae_doc::typed_text::switched;
 use shitae_doc::{
     BindingRole, Content, Document, EditCommand, Kind, Node, PropType, Repeat, Variant,
     binding_candidates,
@@ -68,15 +69,10 @@ fn node_section(editor: &Editor, node: &Node, cx: &mut Context<Editor>) -> Div {
             Content::Literal(text) => (text.clone(), false),
             Content::Bind(source) => (source.clone(), true),
         };
-        let toggled = if bound {
-            Content::Literal(source.clone())
-        } else {
-            Content::Bind(source.clone())
-        };
-        let toggle = EditCommand::SetKind {
+        let toggle = switched(content).map(|content| EditCommand::SetKind {
             node: node.id.clone(),
-            kind: Kind::Text(toggled),
-        };
+            kind: Kind::Text(content),
+        });
         section = section.child(field(
             if bound { "Bound to" } else { "Text" },
             vec![
@@ -87,7 +83,7 @@ fn node_section(editor: &Editor, node: &Node, cx: &mut Context<Editor>) -> Div {
                     if bound { BOUND } else { INK },
                     cx,
                 ),
-                command_button("text-bind", "bind", bound, Some(toggle), cx).into_any_element(),
+                command_button("text-bind", "bind", bound, toggle, cx).into_any_element(),
             ],
         ));
     }

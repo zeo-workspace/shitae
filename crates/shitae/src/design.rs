@@ -262,6 +262,7 @@ pub fn canvas(editor: &Editor, show_bindings: bool, cx: &mut Context<Editor>) ->
         on_drag_hover: Some(on_drag_hover),
         drop_hover: editor.drop_hover.as_ref().map(|(id, _, _)| id.clone()),
         components: editor.components.clone(),
+        scroll: editor.canvas_scroll.clone(),
     };
     // `items_start` lets the drawing take its own width, so the selection outline fits it.
     let mut body = div().flex().flex_col().items_start().gap(px(8.)).p(px(32.));

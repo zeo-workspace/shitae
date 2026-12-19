@@ -12,3 +12,12 @@ component long title: 0 differing pixels, 3110 colors in the drawing -> equal
 component single option: 0 differing pixels, 1882 colors in the drawing -> equal
 component answered: 0 differing pixels, 1793 colors in the drawing -> equal
 component control (default vs hovered): 464.124 differing pixels -> the test sees differences
+messages fits: 0 differing pixels, 1280 colors in the drawing -> equal
+messages scrolls: 0 differing pixels, 2045 colors in the drawing -> equal
+messages compact: 0 differing pixels, 1598 colors in the drawing -> equal
+messages control (fits vs scrolls): 5540.5 differing pixels -> the test sees differences
+messages after the wheel scrolls: 0 differing pixels, 1803 colors in the drawing -> equal
+messages after the wheel compact: 0 differing pixels, 1467 colors in the drawing -> equal
+messages after the wheel control (scrolls vs compact): 5835.97 differing pixels -> the test sees differences
+messages scrolls: the wheel moved 3542.31 pixels
+messages compact: the wheel moved 1110.01 pixels

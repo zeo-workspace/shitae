@@ -2,14 +2,13 @@
 //! and text. Each control is one `EditCommand` on the selected node.
 
 use gpui::{AnyElement, Context, Div, IntoElement, ParentElement, Styled, div, rgb};
-use shitae_doc::style::{
-    Align, BorderWidth, Color, Justify, Radius, Size, Space, TextSize, Weight,
-};
+use shitae_doc::style::{Align, BorderWidth, Color, Justify, Radius, Space, TextSize, Weight};
 use shitae_doc::{EditCommand, Kind, Node, StyleOp};
 
 use crate::editor::Editor;
-use crate::pickers::{Ops, color_picker, find, scale_stepper};
-use crate::widgets::{BOUND, FAINT, command_button, field, section, stepper};
+use crate::limits::limit_sections;
+use crate::pickers::{Ops, color_picker, find, scale_stepper, size_controls};
+use crate::widgets::{FAINT, command_button, field, section};
 
 pub fn style_sections(editor: &Editor, node: &Node, cx: &mut Context<Editor>) -> Vec<Div> {
     let ops = Ops {
@@ -186,61 +185,6 @@ pub fn style_sections(editor: &Editor, node: &Node, cx: &mut Context<Editor>) ->
             )),
     );
 
-    let size_field = |label: &'static str,
-                      id: &str,
-                      current: Option<Size>,
-                      make: fn(Size) -> StyleOp,
-                      cx: &mut Context<Editor>| {
-        let mut controls = vec![
-            command_button(
-                format!("{id}-auto"),
-                "auto",
-                current.is_none(),
-                current.as_ref().and(ops.clear(make(Size::Auto))),
-                cx,
-            )
-            .into_any_element(),
-            command_button(
-                format!("{id}-fill"),
-                "fill",
-                current == Some(Size::Full),
-                ops.set(make(Size::Full)),
-                cx,
-            )
-            .into_any_element(),
-        ];
-        match current {
-            Some(Size::Px(value)) => controls.extend(stepper(
-                &format!("{id}-px"),
-                format!("{value:.0} px"),
-                (value > 8.0)
-                    .then(|| ops.set(make(Size::Px(value - 8.0))))
-                    .flatten(),
-                ops.set(make(Size::Px(value + 8.0))),
-                None,
-                cx,
-            )),
-            // Bound to data: shown, not editable here.
-            Some(Size::Share(source)) => controls.push(
-                div()
-                    .text_xs()
-                    .text_color(rgb(BOUND))
-                    .child(format!("share {source}"))
-                    .into_any_element(),
-            ),
-            _ => controls.push(
-                command_button(
-                    format!("{id}-px"),
-                    "px",
-                    false,
-                    ops.set(make(Size::Px(240.0))),
-                    cx,
-                )
-                .into_any_element(),
-            ),
-        }
-        field(label, controls)
-    };
     let width = find(node, |op| {
         if let StyleOp::W(s) = op {
             Some(s.clone())
@@ -257,8 +201,14 @@ pub fn style_sections(editor: &Editor, node: &Node, cx: &mut Context<Editor>) ->
     });
     sections.push(
         section("Size")
-            .child(size_field("Width", "w", width, StyleOp::W, cx))
-            .child(size_field("Height", "h", height, StyleOp::H, cx)),
+            .child(field(
+                "Width",
+                size_controls("w", "auto", width, StyleOp::W, &ops, cx),
+            ))
+            .child(field(
+                "Height",
+                size_controls("h", "auto", height, StyleOp::H, &ops, cx),
+            )),
     );
 
     let color = |pick: fn(&StyleOp) -> Option<Color>| find(node, pick);
@@ -417,5 +367,6 @@ pub fn style_sections(editor: &Editor, node: &Node, cx: &mut Context<Editor>) ->
                 ),
             )),
     );
+    sections.extend(limit_sections(node, &ops, cx));
     sections
 }

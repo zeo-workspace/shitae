@@ -37,7 +37,7 @@ pub fn argument_role(ty: &PropType) -> Option<BindingRole> {
 }
 
 /// Every name in scope at a node, with its type, outermost first.
-fn scope_at(document: &Document, id: &str) -> Option<Vec<(String, PropType)>> {
+pub(crate) fn scope_at(document: &Document, id: &str) -> Option<Vec<(String, PropType)>> {
     fn walk(node: &Node, id: &str, names: &mut Vec<(String, PropType)>) -> bool {
         let depth = names.len();
         if let Some(repeat) = &node.repeat {

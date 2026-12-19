@@ -1,6 +1,6 @@
-{"ts_ms":1797640934385,"event":"start","version":"0.0.0","document":"examples/question_card.shitae","fixtures":"examples/question_card.fixtures.ron"}
+{"ts_ms":1797699104781,"event":"start","version":"0.0.1","document":"/tmp/tmp.q25ZLqWx8X/question_card.shitae","fixtures":"/tmp/tmp.q25ZLqWx8X/question_card.fixtures.ron","components":""}
 MESA-EGL: warning: DRI3 error: Could not get DRI3 device
 MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
-{"ts_ms":1797640934630,"event":"load","document":"examples/question_card.shitae","nodes":"21","fixtures":"6","warnings":"0","ms":"0"}
-{"ts_ms":1797640936918,"event":"reload","document":"examples/question_card.shitae","nodes":"21","fixtures":"6","warnings":"0","ms":"0"}
-{"ts_ms":1797640938120,"event":"reload_failed","error":"examples/question_card.shitae: cannot parse the document: 181:7-183:1: Unexpected end of RON"}
+{"ts_ms":1797699105279,"event":"load","document":"/tmp/tmp.q25ZLqWx8X/question_card.shitae","warnings":"0","ms":"2"}
+{"ts_ms":1797699107650,"event":"reload","document":"/tmp/tmp.q25ZLqWx8X/question_card.shitae","warnings":"0","ms":"3"}
+{"ts_ms":1797699108855,"event":"reload_failed","error":"/tmp/tmp.q25ZLqWx8X/question_card.shitae: cannot parse the document: 181:7-183:1: Unexpected end of RON"}

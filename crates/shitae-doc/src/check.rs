@@ -157,6 +157,12 @@ fn check_node(node: &Node, scope: &mut Scope<PropType>, diagnostics: &mut Vec<Di
     for source in node.style_ops().filter_map(crate::StyleOp::expression) {
         expect_type(node, source, &[PropType::Int], "style", scope, diagnostics);
     }
+    if node.hover.iter().any(crate::StyleOp::scrolls) {
+        diagnostics.push(Diagnostic {
+            node_id: node.id.clone(),
+            message: "a hover style cannot scroll; put the scroll in `style`".into(),
+        });
+    }
     if let Kind::Text(Content::Bind(source)) = &node.kind {
         expect_type(
             node,

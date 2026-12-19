@@ -1,7 +1,7 @@
 //! Style ops applied to a GPUI element at runtime. Each arm is the call `shitae-gen` (M3)
 //! will print for the same op, with the scale values from `shitae_doc::style`.
 
-use gpui::{DefiniteLength, FontWeight, Styled, px, relative, rems};
+use gpui::{DefiniteLength, FontWeight, Length, Overflow, Styled, px, relative, rems};
 use shitae_doc::StyleOp;
 use shitae_doc::style::{
     Align, BorderWidth, Justify, Radius, SHARE_WHOLE, Shadow, Size, Space, TextSize,
@@ -37,7 +37,24 @@ fn share(value: i64) -> DefiniteLength {
     relative(value as f32 / SHARE_WHOLE as f32)
 }
 
-fn apply_op<E: Styled>(element: E, op: &StyleOp, theme: &ShitaeTheme, value: Option<i64>) -> E {
+/// A size as GPUI's length; `None` when its expression failed.
+fn dimension(size: &Size, value: Option<i64>) -> Option<Length> {
+    match size {
+        Size::Full => Some(relative(1.).into()),
+        Size::Auto => Some(Length::Auto),
+        Size::Px(value) => Some(px(*value).into()),
+        Size::Share(_) => value.map(|value| share(value).into()),
+    }
+}
+
+fn sized<E>(element: E, length: Option<Length>, set: impl FnOnce(E, Length) -> E) -> E {
+    match length {
+        Some(length) => set(element, length),
+        None => element,
+    }
+}
+
+fn apply_op<E: Styled>(mut element: E, op: &StyleOp, theme: &ShitaeTheme, value: Option<i64>) -> E {
     match op {
         StyleOp::Gap(space) => element.gap(length(*space)),
         StyleOp::P(space) => element.p(length(*space)),
@@ -47,20 +64,19 @@ fn apply_op<E: Styled>(element: E, op: &StyleOp, theme: &ShitaeTheme, value: Opt
         StyleOp::Pb(space) => element.pb(length(*space)),
         StyleOp::Pl(space) => element.pl(length(*space)),
         StyleOp::Pr(space) => element.pr(length(*space)),
-        StyleOp::W(Size::Full) => element.w_full(),
-        StyleOp::W(Size::Auto) => element.w_auto(),
-        StyleOp::W(Size::Px(value)) => element.w(px(*value)),
-        StyleOp::W(Size::Share(_)) => match value {
-            Some(value) => element.w(share(value)),
-            None => element,
-        },
-        StyleOp::H(Size::Share(_)) => match value {
-            Some(value) => element.h(share(value)),
-            None => element,
-        },
-        StyleOp::H(Size::Full) => element.h_full(),
-        StyleOp::H(Size::Auto) => element.h_auto(),
-        StyleOp::H(Size::Px(value)) => element.h(px(*value)),
+        StyleOp::M(space) => element.m(length(*space)),
+        StyleOp::Mx(space) => element.mx(length(*space)),
+        StyleOp::My(space) => element.my(length(*space)),
+        StyleOp::Mt(space) => element.mt(length(*space)),
+        StyleOp::Mb(space) => element.mb(length(*space)),
+        StyleOp::Ml(space) => element.ml(length(*space)),
+        StyleOp::Mr(space) => element.mr(length(*space)),
+        StyleOp::W(size) => sized(element, dimension(size, value), |e, to| e.w(to)),
+        StyleOp::H(size) => sized(element, dimension(size, value), |e, to| e.h(to)),
+        StyleOp::MinW(size) => sized(element, dimension(size, value), |e, to| e.min_w(to)),
+        StyleOp::MinH(size) => sized(element, dimension(size, value), |e, to| e.min_h(to)),
+        StyleOp::MaxW(size) => sized(element, dimension(size, value), |e, to| e.max_w(to)),
+        StyleOp::MaxH(size) => sized(element, dimension(size, value), |e, to| e.max_h(to)),
         StyleOp::Grow => element.flex_grow(1.0),
         StyleOp::Align(Align::Start) => element.items_start(),
         StyleOp::Align(Align::Center) => element.items_center(),
@@ -90,6 +106,16 @@ fn apply_op<E: Styled>(element: E, op: &StyleOp, theme: &ShitaeTheme, value: Opt
         StyleOp::Shadow(Shadow::Md) => element.shadow_md(),
         StyleOp::Shadow(Shadow::Lg) => element.shadow_lg(),
         StyleOp::OverflowHidden => element.overflow_hidden(),
+        // `overflow_x_scroll()` sets the same field, but only on an element that has its id
+        // already; the renderer gives the id last.
+        StyleOp::ScrollX => {
+            element.style().overflow.x = Some(Overflow::Scroll);
+            element
+        }
+        StyleOp::ScrollY => {
+            element.style().overflow.y = Some(Overflow::Scroll);
+            element
+        }
         StyleOp::FlexNone => element.flex_none(),
         StyleOp::Weight(weight) => element.font_weight(FontWeight(weight.value())),
     }

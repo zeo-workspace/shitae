@@ -135,6 +135,13 @@ fn validate(document: &Document, target: Target) -> Result<(), GenError> {
                 .to_owned(),
         });
     }
+    if root.scrolls() {
+        return Err(GenError::Unsupported {
+            node: root.id.clone(),
+            what: "a scroll on the root (the view returns a plain `Div`; put it on a child)"
+                .to_owned(),
+        });
+    }
     // Zed's table is in Zed's tree; there, rustc reports a token that does not exist.
     if target == Target::Zed {
         return Ok(());
@@ -178,6 +185,7 @@ pub fn generate_with(
         "FontWeight",
         "InteractiveElement",
         "SharedString",
+        "StatefulInteractiveElement",
         "px",
         "relative",
         "rgb",

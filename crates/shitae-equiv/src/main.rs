@@ -1,8 +1,9 @@
-//! `shitae-equiv [--components] <view.shitae> <fixtures.ron> <fixture name>`: draws the
+//! `shitae-equiv [--components|--messages] <view.shitae> <fixtures.ron> <fixture name>`: draws the
 //! fixture through the interpreter (left) and through the generated code (right), in two
 //! cells of the same size at whole-pixel offsets, so `scripts/m3-equivalence.sh` can compare
 //! the halves. `--components` draws the M5 example: the interpreter calls `option_row`
 //! through a registry, as a launcher would; the generated code calls it directly.
+//! `--messages` draws `examples/message_list.shitae`: margins, limits and scrolling.
 //!
 //! The generated modules are checked in and kept fresh by `shitae-gen`'s tests.
 
@@ -38,12 +39,20 @@ fn log(event: &str, fields: &[(&str, String)]) {
     eprintln!("{line}}}");
 }
 
+/// Whose generated module draws the right half.
+#[derive(Clone, Copy, PartialEq)]
+enum Example {
+    QuestionCard,
+    /// The M5 example, with `option_row` registered for the interpreter.
+    Components,
+    MessageList,
+}
+
 struct Pair {
     document: Document,
     props: Value,
     fixture: String,
-    /// The M5 example: its generated module, and `option_row` registered for the interpreter.
-    components: bool,
+    example: Example,
     hooks: DesignHooks,
     logged: bool,
 }
@@ -60,9 +69,9 @@ fn draw_option_row(mut arguments: Value) -> Result<gpui::AnyElement, String> {
     )
 }
 
-fn hooks(components: bool) -> DesignHooks {
+fn hooks(example: Example) -> DesignHooks {
     let mut registry = ComponentRegistry::default();
-    if components {
+    if example == Example::Components {
         registry.register(
             "option_row",
             draw_option_row,
@@ -96,13 +105,18 @@ impl Render for Pair {
             &ShitaeTheme::dark(),
             &self.hooks,
         );
-        let compiled = if self.components {
-            generated::question_card_project_fixtures::props_from_value(&self.props).map(|props| {
-                generated::question_card_project::question_card(&props, &Colors::dark())
-            })
-        } else {
-            generated::question_card_fixtures::props_from_value(&self.props)
-                .map(|props| generated::question_card::question_card(&props, &Colors::dark()))
+        let colors = Colors::dark();
+        let compiled = match self.example {
+            Example::QuestionCard => {
+                generated::question_card_fixtures::props_from_value(&self.props)
+                    .map(|props| generated::question_card::question_card(&props, &colors))
+            }
+            Example::Components => {
+                generated::question_card_project_fixtures::props_from_value(&self.props)
+                    .map(|props| generated::question_card_project::question_card(&props, &colors))
+            }
+            Example::MessageList => generated::message_list_fixtures::props_from_value(&self.props)
+                .map(|props| generated::message_list::message_list(&props, &colors)),
         };
         if !self.logged {
             self.logged = true;
@@ -124,12 +138,18 @@ impl Render for Pair {
     }
 }
 
-fn load() -> Result<(Document, Value, String, bool), String> {
+fn load() -> Result<(Document, Value, String, Example), String> {
     let mut args = std::env::args_os().skip(1).map(PathBuf::from).peekable();
-    let components = args
-        .next_if(|arg| arg.as_os_str() == "--components")
-        .is_some();
-    let usage = "usage: shitae-equiv [--components] <view.shitae> <fixtures.ron> <fixture name>";
+    let mut flag = |name: &str| args.next_if(|arg| arg.as_os_str() == name).is_some();
+    let example = if flag("--components") {
+        Example::Components
+    } else if flag("--messages") {
+        Example::MessageList
+    } else {
+        Example::QuestionCard
+    };
+    let usage =
+        "usage: shitae-equiv [--components|--messages] <view.shitae> <fixtures.ron> <fixture name>";
     let (Some(document), Some(fixtures), Some(name)) = (args.next(), args.next(), args.next())
     else {
         return Err(usage.to_owned());
@@ -146,11 +166,11 @@ fn load() -> Result<(Document, Value, String, bool), String> {
         .find(|fixture| fixture.name == name)
         .ok_or_else(|| format!("no fixture named {name:?}"))?;
     let props = fixture.bound_props(&document.props);
-    Ok((document, props, name, components))
+    Ok((document, props, name, example))
 }
 
 fn main() -> ExitCode {
-    let (document, props, fixture, components) = match load() {
+    let (document, props, fixture, example) = match load() {
         Ok(loaded) => loaded,
         Err(message) => {
             log("start_failed", &[("error", message)]);
@@ -169,8 +189,8 @@ fn main() -> ExitCode {
                     document,
                     props,
                     fixture,
-                    components,
-                    hooks: hooks(components),
+                    example,
+                    hooks: hooks(example),
                     logged: false,
                 })
             },

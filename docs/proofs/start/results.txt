@@ -1,0 +1,12 @@
+PASS no arguments: the start screen stays open
+PASS cancelled dialog: no design is opened
+PASS new design: both files are written
+PASS new design: it loads without warnings
+PASS new design: the editor replaces the start screen
+PASS new design: the window is named after the file
+PASS the same name again: refused, nothing overwritten
+PASS recent: a click opens it
+PASS no examples file: the design still opens
+PASS no examples file: none is written
+PASS not a design: the start screen says so
+PASS not a design: it stays open

@@ -1,0 +1,76 @@
+// Margins, size limits and scrolling, held to the generated code by m3-equivalence.sh: a
+// list that scrolls down past 150 px, and a row of tags that scrolls sideways.
+(
+    shitae: 1,
+    name: "message_list",
+    props: [
+        (name: "title", ty: Text),
+        (name: "messages", ty: List([
+            (name: "text", ty: Text),
+            (name: "mine", ty: Bool),
+        ])),
+        (name: "tags", ty: List([
+            (name: "label", ty: Text),
+        ])),
+        (name: "compact", ty: Bool),
+    ],
+    root: (
+        id: "ml-root",
+        name: "MessageList",
+        kind: Column,
+        style: [
+            W(Px(400.0)), P(S3), Border(W1), BorderColor(Theme("border")),
+            Bg(Theme("surface")), TextColor(Theme("text")), TextSize(Sm),
+        ],
+        children: [
+            (
+                id: "ml-title",
+                name: "title",
+                kind: Text(Bind("props.title")),
+                style: [Mb(S2), Mx(S1), Weight(Semibold)],
+            ),
+            (
+                id: "ml-list",
+                name: "messages",
+                kind: Column,
+                style: [MinH(Px(60.0)), MaxH(Px(150.0)), ScrollY, Bg(Theme("surface_muted"))],
+                variants: [
+                    (when: "props.compact", style: [MaxH(Px(80.0))]),
+                ],
+                children: [
+                    (
+                        id: "ml-message",
+                        name: "message",
+                        kind: Text(Bind("message.text")),
+                        repeat: Some((over: "props.messages", item: "message")),
+                        style: [
+                            M(S1), P(S1p5), MaxW(Px(260.0)), FlexNone, Rounded(Md),
+                            Bg(Theme("surface")),
+                        ],
+                        variants: [
+                            (when: "message.mine", style: [Ml(S8), Bg(Theme("element_selected"))]),
+                        ],
+                    ),
+                ],
+            ),
+            (
+                id: "ml-tags",
+                name: "tags",
+                kind: Row,
+                style: [Mt(S2), MaxW(Px(220.0)), ScrollX],
+                children: [
+                    (
+                        id: "ml-tag",
+                        name: "tag",
+                        kind: Text(Bind("tag.label")),
+                        repeat: Some((over: "props.tags", item: "tag")),
+                        style: [
+                            Mr(S1), My(S0p5), Px(S2), MinW(Px(72.0)), FlexNone, Border(W1),
+                            BorderColor(Theme("border")), Rounded(Full),
+                        ],
+                    ),
+                ],
+            ),
+        ],
+    ),
+)

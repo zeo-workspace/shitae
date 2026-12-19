@@ -30,6 +30,10 @@ pub enum FixtureError {
 }
 
 impl FixtureSet {
+    /// What a design without a fixtures file is drawn with: one example, no values.
+    pub const STARTER: &str =
+        "(\n    fixtures: [\n        (name: \"default\", props: {}),\n    ],\n)\n";
+
     pub fn from_ron(text: &str) -> Result<FixtureSet, FixtureError> {
         ron::from_str(text).map_err(|error| FixtureError::Parse(error.to_string()))
     }

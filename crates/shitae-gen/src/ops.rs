@@ -20,8 +20,19 @@ impl ViewWriter {
             StyleOp::Pb(value) => space("pb", value),
             StyleOp::Pl(value) => space("pl", value),
             StyleOp::Pr(value) => space("pr", value),
+            StyleOp::M(value) => space("m", value),
+            StyleOp::Mx(value) => space("mx", value),
+            StyleOp::My(value) => space("my", value),
+            StyleOp::Mt(value) => space("mt", value),
+            StyleOp::Mb(value) => space("mb", value),
+            StyleOp::Ml(value) => space("ml", value),
+            StyleOp::Mr(value) => space("mr", value),
             StyleOp::W(size) => self.size("w", size)?,
             StyleOp::H(size) => self.size("h", size)?,
+            StyleOp::MinW(size) => self.size("min_w", size)?,
+            StyleOp::MinH(size) => self.size("min_h", size)?,
+            StyleOp::MaxW(size) => self.size("max_w", size)?,
+            StyleOp::MaxH(size) => self.size("max_h", size)?,
             StyleOp::Grow => ".flex_grow_1()".to_owned(),
             StyleOp::Align(Align::Start) => ".items_start()".to_owned(),
             StyleOp::Align(Align::Center) => ".items_center()".to_owned(),
@@ -39,6 +50,14 @@ impl ViewWriter {
             StyleOp::TextSize(size) => format!(".text_{}()", size.suffix()),
             StyleOp::Shadow(shadow) => format!(".shadow_{}()", shadow.suffix()),
             StyleOp::OverflowHidden => ".overflow_hidden()".to_owned(),
+            StyleOp::ScrollX | StyleOp::ScrollY => {
+                self.uses.insert("StatefulInteractiveElement");
+                match op {
+                    StyleOp::ScrollX => ".overflow_x_scroll()",
+                    _ => ".overflow_y_scroll()",
+                }
+                .to_owned()
+            }
             StyleOp::FlexNone => ".flex_none()".to_owned(),
             StyleOp::Weight(weight) => {
                 self.uses.insert("FontWeight");

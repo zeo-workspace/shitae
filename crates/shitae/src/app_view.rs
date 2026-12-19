@@ -3,12 +3,12 @@
 
 use gpui::{
     AnyElement, Context, InteractiveElement, IntoElement, MouseButton, ParentElement, Render,
-    SharedString, Styled, Window, div, rgb,
+    SharedString, StatefulInteractiveElement, Styled, Window, div, rgb,
 };
 
 use crate::bindings::{bindings_panel, props_panel};
 use crate::design::{canvas, layers_panel};
-use crate::editor::{Editor, Mode, Redo, Save, Undo};
+use crate::editor::{Editor, Mode, Open, Redo, Save, Undo};
 use crate::gallery::states_view;
 use crate::node_panel::node_panel;
 use crate::recovery::recovery_banner;
@@ -82,7 +82,16 @@ fn title_bar(editor: &Editor, cx: &mut Context<Editor>) -> impl IntoElement {
         .border_color(rgb(LINE))
         .bg(rgb(PANEL))
         .text_sm()
-        .child(div().text_color(rgb(PENCIL)).child("下絵 Shitae"))
+        .child(
+            div()
+                .id("start-screen")
+                .text_color(rgb(PENCIL))
+                .cursor_pointer()
+                .child("下絵 Shitae")
+                .on_click(cx.listener(|editor, _, window, cx| {
+                    editor.open_another(&Open, window, cx);
+                })),
+        )
         .child(SharedString::from(format!("{file} · {name}")))
         .child(div().flex().flex_row().gap_1().children(tabs))
         // After the tabs, not before: appearing on the first edit, it must not move them.
@@ -166,6 +175,7 @@ impl Render for Editor {
             .on_action(cx.listener(Editor::undo))
             .on_action(cx.listener(Editor::redo))
             .on_action(cx.listener(Editor::save))
+            .on_action(cx.listener(Editor::open_another))
             .on_key_down(cx.listener(Editor::key_down))
             // A drag released anywhere ends; the canvas mark must not outlive it.
             .on_mouse_up(

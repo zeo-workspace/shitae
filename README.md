@@ -7,16 +7,16 @@ the GPUI Rust for it. 下絵 is the sketch a painter makes before the painting.
 change, without migration, until 0.1.0.
 
 ```bash
+shitae                                              # the start screen: new, open, recent
 shitae view.shitae                                  # the editor
 shitae-gen view.shitae --out view.rs                # the Rust; --kit zed for Zed's controls
 shitae-gen view.shitae --out view.rs --check        # is view.rs what the design generates?
 ```
 
-To try it, copy `examples/question_card.shitae` and `examples/question_card.fixtures.ron` to a
-directory of your own and open the first one.
+To try it, open Shitae from the applications menu and choose "Question card" on the start screen.
 
 - The `.shitae` file is the source; the Rust is generated from it, one way.
-- Building needs Linux, X11 or Wayland, and a GPU that Vulkan or OpenGL ES can drive.
+- Building needs Rust 1.100 or newer, Linux, X11 or Wayland, and a GPU that Vulkan or OpenGL ES can drive.
 - [`docs/`](docs/README.md): how it works, what is proven, and
   [how it compares](docs/TOOLKITS.md) with other toolkits and designers.
 

@@ -32,6 +32,13 @@ and `bajrangCoder/gpui-builder` (dead since 2024-07, could not export).
 
 "Not found" in the summary means a text search of their documentation and source, not a trial.
 
+**A second search the same day found more**, `maxx` above all: it has no format of its own, reads
+the Rust back with `syn` between two markers, and carries every call it does not know unchanged.
+So "parsing Rust back works only for a tool that owns a fixed shape" (see *Avoid*, below) has a
+working counterexample for GPUI's builder chains. Tried the same day, it kept the code but could not
+draw its dynamic parts, and refused to save a view holding a comment. The trial and the list are in
+[`TOOLKITS.md`](TOOLKITS.md#gpui-designers-oldest-first).
+
 ## Native toolkits
 
 | Tool | Source of truth | Code relation | Lesson |

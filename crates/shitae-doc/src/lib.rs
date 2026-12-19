@@ -11,6 +11,7 @@ pub mod model;
 pub mod recovery;
 mod ron_outline;
 pub mod style;
+pub mod typed_text;
 pub mod value;
 
 pub use candidates::{BindingRole, argument_role, binding_candidates, unused_props};

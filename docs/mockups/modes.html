@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shitae — simple and advanced modes</title>
+<link rel="stylesheet" href="shitae.css"><link rel="stylesheet" href="simple.css"><link rel="stylesheet" href="modes.css"></head>
+<body><script>
+// One page, two modes: modes.html#simple and #advanced. Both show the same part of the same file.
+const adv = location.hash === "#advanced", at = adv ? "state" : "edit";
+</script><script src="parts.js"></script><script>
+Object.assign(I, { plus:'<path d="M7 2v10M2 7h10"/>', layers:'<path d="M7 1.500l5.500 3L7 7.500l-5.500-3zM1.500 7.500L7 10.500l5.500-3"/>', data:'<ellipse cx="7" cy="3.500" rx="4.500" ry="2"/><path d="M2.500 3.500v7c0 2.600 9 2.600 9 0v-7M2.500 7c0 2.600 9 2.600 9 0"/>', undo:'<path d="M5 3L2 6l3 3M2 6h6.500a3 3 0 0 1 0 6H7"/>', redo:'<path d="M9 3l3 3-3 3M12 6H5.500a3 3 0 0 0 0 6H7"/>',
+ play:'<path d="M4 2.500l7 4.500-7 4.500z"/>', hand:'<path d="M7 1v12M1 7h12M7 1L5.500 2.500M7 1l1.500 1.500M7 13l-1.500-1.500M7 13l1.500-1.500M1 7l1.500-1.500M1 7l1.500 1.500M13 7l-1.500-1.500M13 7l-1.500 1.500"/>', grid:'<rect x="2" y="2" width="4" height="4" rx="1"/><rect x="8" y="2" width="4" height="4" rx="1"/><rect x="2" y="8" width="4" height="4" rx="1"/><rect x="8" y="8" width="4" height="4" rx="1"/>',
+ button:'<rect x="1" y="4" width="12" height="6" rx="2"/><path d="M4.500 7h5"/>', ibutton:'<circle cx="7" cy="7" r="5.500"/><path d="M7 4.500v5M4.500 7h5"/>', star:'<path d="M7 1.500l1.700 3.500 3.800.500-2.800 2.700.700 3.800L7 10.200 3.600 12l.700-3.800L1.500 5.500 5.300 5z"/>', label:'<path d="M2 11L5 3l3 8M3 8.500h4M10 6v5M10 8.500a1.500 1.500 0 1 1 3 0 1.500 1.500 0 1 1-3 0"/>', theme:'<circle cx="7" cy="7" r="5.500"/><path d="M7 1.500v11A5.500 5.500 0 0 0 7 1.500z"/>' });
+const part = (k, n, c = "") => `<div class="part ${c}">${svg(k)}${n}</div>`, h = (k, n, e = "⌃") => `<div class="h">${svg(k)}${n}<em>${e}</em></div>`;
+const slide = (n, v, p) => `<div class="sl">${n}<i style="--p:${p}%"></i><b>${v}</b></div>`, mono = (v, e = "") => val(`<span class="mono">${v}</span>`, e), bound = v => val(`<span class="mono">${v}</span>`, "", "bound");
+const library = `<h2>Parts</h2><div class="search">Search</div>
+ ${h("grid", "Arrange")}<div class="parts">${part("row", "Row")}${part("col", "Column")}${part("block", "Box")}</div>
+ ${h("text", "Content")}<div class="parts">${part("text", "Text")}${part("label", "Label")}${part("star", "Icon")}</div>
+ ${h("button", "Actions")}<div class="parts">${part("button", "Button")}${part("ibutton", "Icon button")}</div>
+ ${h("rust", "My components")}<div class="parts">${part("rust", "Option row", "mine")}${part("rust", "Thread chip", "mine")}</div>`;
+const k = t => ` <span class="k">${t}</span>`, expr = t => `<span class="tag" style="font:11px var(--mono)">${t}</span>`;
+const layers = `<h2>Layers</h2><div class="tree">${L(0, "col", "question_card")}${L(1, "row", "header")}${L(2, "block", "icon")}${L(2, "text", "kicker", expr("when"))}${L(2, "text", "kicker_answered", expr("when"))}
+ ${L(1, "text", "title", expr("title"))}${L(1, "col", "options", expr("when"))}${L(2, "row", "option", expr("for each"), "sel")}${L(3, "row", "main")}${L(4, "block", "radio")}${L(4, "text", "label", expr("o.label"))}${L(3, "text", "recommended", expr("when"))}
+ ${L(1, "row", "answer", expr("when"))}${L(1, "row", "footer", expr("when"))}${L(2, "block", "skip")}${L(2, "block", "answer")}</div>
+ <div class="h" style="margin-top:22px">${svg("data")}Data from the app<em>+</em></div><div class="tree">${[["title","text"],["options","list"],["selected","number"],["hovered","number"],["focused","number"],["answered","yes / no"],["on_skip","click"],["on_answer","click"]].map(([a, b]) => `<div><span class="mono" style="font:12px var(--mono);color:var(--bound)">${a}</span><span class="tag q">${b}</span></div>`).join("")}</div>`;
+const mode = `<div class="mode"><span class="${adv ? "" : "on"}">Simple</span><span class="${adv ? "on" : ""}">Advanced</span></div>`;
+const simple = `${mode}<h2>Option</h2><p>One row for each option</p>
+ ${h("cursor", "Look when")}${states("Normal")}
+ ${h("theme", "Background")}<div class="sws"><i class="none on">none</i><i style="background:#282c33"></i><i style="background:#2f343e"></i><i style="background:#363c46"></i><i style="background:#454a56"></i><i style="background:#74ade8"></i></div>
+ ${h("block", "Corners")}<div class="shapes"><i style="--r:0"></i><i class="on" style="--r:5px"></i><i style="--r:9px"></i><i style="--r:13px"></i><i style="--r:17px"></i></div>
+ ${h("row", "Size and space")}<div style="margin-bottom:10px">${seg(["Fit", "Fill", "Fixed"], "Fill")}</div>
+ ${slide("Sides", "6 px", 20)}${slide("Top", "4 px", 14)}${slide("Between", "8 px", 27)}
+ ${h("grid", "Position")}${pad9(3)}
+ <div class="more"><b>1 advanced setting in use</b><br>Repeats for each option. <a>Show it</a></div>`;
+const advanced = `<div class="adv">${mode}<h2>option</h2><p>h_flex · qc-option</p>
+ ${h("cursor", "Look when")}${states("Selected")}<div style="height:7px"></div>${prop("Applies while", bound("i == props.selected"))}
+ ${h("data", "Data")}${prop("For each", bound("props.options"))}${prop("Named", mono("o, i"))}${prop("Shown", val("Always", "▾"))}
+ ${h("theme", "Color and border")}${prop("Background", val(`${sw("#363c46")}<span class="mono">element_selected</span>`), "diff")}${prop("Border", mono("none"), "same")}${prop("Corners", mono("rounded_sm", "4 px"), "same")}${prop("Shadow", mono("none"), "same")}
+ ${h("row", "Arrangement")}${prop("Direction", seg(["Box", "Row", "Column"], "Row"), "same")}${prop("Align", seg(["Start", "Center", "End"], "Center"), "same")}${prop("Spread", seg(["Start", "Center", "End", "Apart"], "Apart"), "same")}${prop("Gap", mono("gap_2", "8 px"), "same")}
+ ${h("block", "Space and limits")}${prop("Inside ↔ ↕", `<div class="row2">${mono("6 px")}${mono("4 px")}</div>`, "same")}${prop("Outside ↔ ↕", `<div class="row2">${mono("0")}${mono("0")}</div>`, "same")}${prop("Width", mono("fill", "w_full"), "same")}${prop("Min – max", `<div class="row2">${mono("—")}${mono("—")}</div>`, "same")}${prop("Scroll", seg(["No", "↕", "↔"], "No"), "same")}</div>`;
+const code = [["v_flex().id(\"qc-options\").gap_1().px_2().py_1p5().rounded_md()"], ["    .children(<span class=bd>props.options.iter().enumerate()</span>.map(|(i, o)| {"], ["        h_flex().w_full().justify_between().gap_2().px_1p5().py_1().rounded_sm()", 1], ["            .when(<span class=bd>i == props.selected</span>, |el| el.bg(colors.element_selected))", 1], ["            .child(main(o, i, props)).when(<span class=bd>o.recommended</span>, |el| el.child(recommended()))", 1], ["    }))"]];
+document.body.innerHTML = `<div class="app">
+ <nav class="rail"><b class="logo">下絵</b><span class="${adv ? "" : "on"}">${svg("plus")}</span><span class="${adv ? "on" : ""}">${svg("layers")}</span><span>${svg("theme")}</span>${adv ? `<span>${svg("data")}</span>` : ""}</nav>
+ <aside class="lib2 ${adv ? "lay" : ""}">${adv ? layers : library}</aside>
+ <section class="board"><div class="fl file"><b>Question card</b><span class="on">Save</span></div>
+  <div class="fl top"><span class="on">${svg("cursor")}</span><span>${svg("hand")}</span><span>${svg("undo")}</span><span>${svg("redo")}</span><span>${svg("play")}Try it</span></div>
+  <div class="stage" style="${adv ? "top:38%" : ""}">${card("normal", true)}</div>
+  ${adv ? `<div class="rust"><div class="tabs"><span>Examples</span><span class="on">Rust code</span><small>read only · follows the selection</small></div><pre>${code.map(([c, hl]) => `<span class="l ${hl ? "hl" : ""}">${c}</span>`).join("")}</pre></div>`
+   : `<div class="film2">${ex.map(([k, n], i) => `<div class="shot ${i ? "" : "on"}"><div class="frame">${card(k)}</div><span>${n}</span></div>`).join("")}</div><div class="fl zoom"><span>−</span>150%<span>+</span><span>Fit</span></div>`}</section>
+ <aside class="insp">${adv ? advanced : simple}</aside></div>`;
+</script></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shitae — simplified editor</title>
+<link rel="stylesheet" href="shitae.css"><link rel="stylesheet" href="simple.css"></head>
+<body><script>
+// One page, three moments: simple.html#edit, #state, #link.
+const at = location.hash.slice(1) || "edit";
+</script><script src="parts.js"></script><script>
+const s = at === "state" ? "same" : "";
+const option = `
+ <section class="sec"><div class="name">Option</div><p>Row · repeats for each option</p></section>
+ <section class="sec"><h3>Look when</h3>${states(at === "state" ? "Selected" : "Normal")}
+  ${at === "state" ? '<div class="note">You are changing only the <b>selected</b> option. One thing differs from Normal.<br><a>Back to Normal</a> &nbsp; <a>Change when it applies</a></div>' : ""}</section>
+ <section class="sec"><h3>Color and border</h3>
+  ${at === "state" ? prop("Background", val(sw("#363c46") + "Selected item", "↺"), "diff") : prop("Background", val(sw("transparent") + "None"))}
+  ${prop("Border", val("None"), s)}${prop("Corners", val("4 px"), s)}</section>
+ <section class="sec"><h3>Arrangement</h3>
+  ${prop("Direction", seg(["Row", "Column"], "Row"), s)}${prop("Position", pad9(3), s)}${prop("Spread", seg(["Together", "Apart"], "Apart"), s)}${prop("Between", val("8 px"), s)}</section>
+ <section class="sec"><h3>Size and space inside</h3>
+  ${prop("Width", seg(["Fit", "Fill", "Fixed"], "Fill"), s)}${prop("Height", seg(["Fit", "Fill", "Fixed"], "Fit"), s)}
+  ${prop("Inside", `<div class="row2">${val("↔ 6 px")}${val("↕ 4 px")}</div>`, s)}</section>
+ ${at === "state" ? "" : '<div class="folded">Data <small>repeats for each option</small></div>'}
+ <div class="folded">Outside space, limits, scroll <small>none set</small></div>`;
+const title = `
+ <section class="sec"><div class="name">Title</div><p>Text</p></section>
+ <section class="sec"><h3>Text</h3>
+  <div class="val bound"><span>${svg("link")} Title</span><em>from the app ▾</em></div>
+  <p class="hint">Example shown: “Which database should the integration tests use?”</p></section>
+ <section class="sec"><h3>Lettering</h3>${prop("Size", seg(["S", "M", "L", "XL"], "L"))}${prop("Weight", seg(["Normal", "Medium", "Bold"], "Medium"))}${prop("Color", val(sw("#dce0e5") + "Main text"))}</section>
+ <section class="sec"><h3>Look when</h3>${'<div class="chips"><span class="chip on">Normal</span><span class="chip">Answered</span><span class="chip">+</span></div>'}</section>
+ <div class="folded">Size and space inside <small>automatic</small></div>
+ <div class="folded">Visibility <small>always</small></div>
+ <div class="folded">Outside space, limits, scroll <small>none set</small></div>`;
+const pop = `<div class="pop"><h4>Show a text from the app</h4><p>Each one is listed with its value in the “Normal” example.</p>
+ <div class="src on"><b>Title <small>✓</small></b><span>Which database should the integration tests use?</span></div>
+ <div class="src"><b>Selected option · Label</b><span>Postgres in a container</span></div>
+ <div class="src"><b>Option under the mouse · Label</b><span>empty in this example</span></div>
+ <footer><span>+ New text from the app</span><span>Type a fixed text</span></footer></div>`;
+document.body.innerHTML = `
+<header class="titlebar"><span class="brand"><span class="kanji">下絵</span>Shitae</span><span class="doc"><b>Question card</b></span>
+ <div class="tb-right"><span class="btn2">↶</span><span class="btn2">↷</span><span class="btn2">Rust code</span><span class="btn2 save">Save</span></div></header>
+<main class="ws" style="position:relative">
+ <aside class="side"><section class="sec" style="flex:1;border:0"><h3>Parts</h3><div class="tree">
+  ${L(0, "col", "Question card")}${L(1, "row", "Header")}${L(2, "block", "Icon")}${L(2, "text", "Claude is asking")}
+  ${L(1, "text", "Title", data(svg("link")), at === "link" ? "sel" : "")}${L(1, "col", "Options", cond("sometimes"))}${L(2, "row", "Option", data("× 3"), at === "link" ? "" : "sel")}
+  ${L(3, "block", "Radio")}${L(3, "text", "Label", data(svg("link")))}${L(3, "text", "Recommended", cond("sometimes"))}
+  ${L(1, "row", "Chosen answer", cond("sometimes"))}${L(1, "row", "Footer", cond("sometimes"))}${L(2, "block", "Skip")}${L(2, "block", "Answer")}</div></section></aside>
+ <section class="mid"><div class="canvas"><div class="tools"><span class="tool on">${svg("cursor")}Select</span><span class="tool">${svg("row")}Row</span><span class="tool">${svg("col")}Column</span><span class="tool">${svg("block")}Box</span><span class="tool">${svg("text")}Text</span><span class="tool sepr">${svg("rust")}My components</span></div>
+  <div class="stage">${card("normal", true)}</div></div>
+  <div class="strip"><h3>Examples <small>the same card with other data; click one to edit on it</small><a>See all in full size</a></h3>
+   <div class="film">${ex.map(([k, n], i) => `<div class="shot ${i ? "" : "on"}"><div class="frame">${card(k)}</div><span>${n}</span></div>`).join("")}</div></div></section>
+ <aside class="side right">${at === "link" ? title : option}</aside>${at === "link" ? pop : ""}
+</main>`;
+</script></body></html>

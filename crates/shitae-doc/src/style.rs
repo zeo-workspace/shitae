@@ -18,8 +18,19 @@ pub enum StyleOp {
     Pb(Space),
     Pl(Space),
     Pr(Space),
+    M(Space),
+    Mx(Space),
+    My(Space),
+    Mt(Space),
+    Mb(Space),
+    Ml(Space),
+    Mr(Space),
     W(Size),
     H(Size),
+    MinW(Size),
+    MinH(Size),
+    MaxW(Size),
+    MaxH(Size),
     Grow,
     Align(Align),
     Justify(Justify),
@@ -32,6 +43,10 @@ pub enum StyleOp {
     Weight(Weight),
     Shadow(Shadow),
     OverflowHidden,
+    /// Content wider than the element scrolls sideways. Needs a limit on the width.
+    ScrollX,
+    /// Content taller than the element scrolls. Needs a limit on the height.
+    ScrollY,
     /// Neither grows nor shrinks, e.g. a swatch beside a long name.
     FlexNone,
 }
@@ -40,12 +55,22 @@ impl StyleOp {
     /// The expression this op reads its value from, if it is not fixed. Always an int.
     pub fn expression(&self) -> Option<&str> {
         match self {
-            StyleOp::W(Size::Share(source)) | StyleOp::H(Size::Share(source)) => Some(source),
+            StyleOp::W(Size::Share(source))
+            | StyleOp::H(Size::Share(source))
+            | StyleOp::MinW(Size::Share(source))
+            | StyleOp::MinH(Size::Share(source))
+            | StyleOp::MaxW(Size::Share(source))
+            | StyleOp::MaxH(Size::Share(source)) => Some(source),
             StyleOp::Bg(Color::Palette(source))
             | StyleOp::TextColor(Color::Palette(source))
             | StyleOp::BorderColor(Color::Palette(source)) => Some(source),
             _ => None,
         }
+    }
+
+    /// Whether the op makes its element scroll: GPUI then needs an id to keep the position.
+    pub fn scrolls(&self) -> bool {
+        matches!(self, StyleOp::ScrollX | StyleOp::ScrollY)
     }
 }
 

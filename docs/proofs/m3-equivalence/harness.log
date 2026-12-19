@@ -26,3 +26,8 @@
 {"event":"option_row_render","tag":"Recommended"}
 {"event":"drawn","fixture":"single option","problems":"0","adapter":"true"}
 {"event":"drawn","fixture":"answered","problems":"0","adapter":"true"}
+{"event":"drawn","fixture":"fits","problems":"0","adapter":"true"}
+{"event":"drawn","fixture":"scrolls","problems":"0","adapter":"true"}
+{"event":"drawn","fixture":"compact","problems":"0","adapter":"true"}
+{"event":"drawn","fixture":"scrolls","problems":"0","adapter":"true"}
+{"event":"drawn","fixture":"compact","problems":"0","adapter":"true"}

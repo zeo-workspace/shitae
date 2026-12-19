@@ -37,7 +37,7 @@ pub fn states_view(editor: &Editor) -> impl IntoElement {
         ..DesignHooks::default()
     };
     if let (Some(document), Some(fixtures)) = (&editor.document, &editor.fixtures) {
-        for fixture in &fixtures.fixtures {
+        for (index, fixture) in fixtures.fixtures.iter().enumerate() {
             let view = render_document_with(
                 document,
                 fixture.bound_props(&document.props),
@@ -51,6 +51,8 @@ pub fn states_view(editor: &Editor) -> impl IntoElement {
             );
             cells.push(
                 div()
+                    // The states draw the same nodes: each keeps its own hover and scroll.
+                    .id(("state", index))
                     .flex()
                     .flex_col()
                     .gap_2()

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- 下絵, the underdrawing: blue-pencil guides that run past the shape, and the part already inked. -->
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#f7f8fa"/>
+  <rect x="8.5" y="8.5" width="111" height="111" rx="23.5" fill="none" stroke="#c9d0db"/>
+  <g stroke="#5b8def" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7">
+    <path d="M20 38H108M20 90H108M34 22V106M94 22V106"/>
+  </g>
+  <path d="M94 62V44a6 6 0 0 0-6-6H40a6 6 0 0 0-6 6v40a6 6 0 0 0 6 6h22" fill="none" stroke="#23272e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 56h26M48 70h14" stroke="#23272e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M70 100l4-15 25-25a6.5 6.5 0 0 1 9 0l2 2a6.5 6.5 0 0 1 0 9L85 96z" fill="#5b8def"/>
+  <path d="M70 100l4-15 11 11z" fill="#23272e"/>
+</svg>

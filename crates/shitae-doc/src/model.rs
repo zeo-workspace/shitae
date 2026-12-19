@@ -67,6 +67,11 @@ impl Node {
             .chain(&self.hover)
     }
 
+    /// Whether the node scrolls, always or in some variant.
+    pub fn scrolls(&self) -> bool {
+        self.style_ops().any(StyleOp::scrolls)
+    }
+
     /// Every expression the node itself reads, children not included.
     pub fn expressions(&self) -> Vec<&str> {
         let mut sources: Vec<&str> = Vec::new();

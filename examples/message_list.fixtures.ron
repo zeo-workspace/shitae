@@ -1,0 +1,53 @@
+// Short enough to fit, long enough to scroll, and the lower limit.
+(
+    fixtures: [
+        (
+            name: "fits",
+            props: {
+                "title": "Two messages",
+                "messages": [
+                    {"text": "Message 1", "mine": true},
+                    {"text": "Message 2", "mine": false},
+                ],
+                "tags": [{"label": "design"}, {"label": "canvas"}],
+                "compact": false,
+            },
+        ),
+        (
+            name: "scrolls",
+            props: {
+                "title": "Eight messages",
+                "messages": [
+                    {"text": "Message 1", "mine": true},
+                    {"text": "Message 2", "mine": false},
+                    {"text": "Message 3 with enough words to wrap onto a second line", "mine": true},
+                    {"text": "Message 4", "mine": false},
+                    {"text": "Message 5", "mine": true},
+                    {"text": "Message 6 with enough words to wrap onto a second line", "mine": false},
+                    {"text": "Message 7", "mine": true},
+                    {"text": "Message 8", "mine": false},
+                ],
+                "tags": [{"label": "design"}, {"label": "canvas"}, {"label": "generator"}, {"label": "inspector"}, {"label": "docs"}],
+                "compact": false,
+            },
+        ),
+        (
+            name: "compact",
+            props: {
+                "title": "Eight messages, compact",
+                "messages": [
+                    {"text": "Message 1", "mine": true},
+                    {"text": "Message 2", "mine": false},
+                    {"text": "Message 3 with enough words to wrap onto a second line", "mine": true},
+                    {"text": "Message 4", "mine": false},
+                    {"text": "Message 5", "mine": true},
+                    {"text": "Message 6 with enough words to wrap onto a second line", "mine": false},
+                    {"text": "Message 7", "mine": true},
+                    {"text": "Message 8", "mine": false},
+                ],
+                "tags": [{"label": "design"}, {"label": "canvas"}, {"label": "generator"}, {"label": "inspector"}, {"label": "docs"}],
+                "compact": true,
+            },
+        ),
+    ],
+)

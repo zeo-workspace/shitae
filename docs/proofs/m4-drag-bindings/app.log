@@ -1,11 +1,11 @@
-{"ts_ms":1797646080166,"event":"start","version":"0.0.0","document":"/tmp/tmp.TBTu5IO8Ci/question_card.shitae","fixtures":"/tmp/tmp.TBTu5IO8Ci/question_card.fixtures.ron"}
+{"ts_ms":1797699104594,"event":"start","version":"0.0.1","document":"/tmp/tmp.AfCM497YEe/question_card.shitae","fixtures":"/tmp/tmp.AfCM497YEe/question_card.fixtures.ron","components":""}
 MESA-EGL: warning: DRI3 error: Could not get DRI3 device
 MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
-{"ts_ms":1797646080434,"event":"load","document":"/tmp/tmp.TBTu5IO8Ci/question_card.shitae","warnings":"0","ms":"0"}
-{"ts_ms":1797646082548,"event":"save","document":"/tmp/tmp.TBTu5IO8Ci/question_card.shitae","bytes":"10712","ms":"0"}
-{"ts_ms":1797646083284,"event":"drop","target":"qc-skip","at":"Before"}
-{"ts_ms":1797646084615,"event":"drop","target":"qc-footer","at":"Onto"}
-{"ts_ms":1797646086000,"event":"drop","target":"qc-title","at":"Onto"}
-{"ts_ms":1797646089163,"event":"save","document":"/tmp/tmp.TBTu5IO8Ci/question_card.shitae","bytes":"10909","ms":"0"}
-{"ts_ms":1797646090694,"event":"save","document":"/tmp/tmp.TBTu5IO8Ci/question_card.shitae","bytes":"10712","ms":"0"}
-{"event":"gen","out":"/tmp/tmp.TBTu5IO8Ci/B.rs"}
+{"ts_ms":1797699105060,"event":"load","document":"/tmp/tmp.AfCM497YEe/question_card.shitae","warnings":"0","ms":"2"}
+{"ts_ms":1797699107149,"event":"save","document":"/tmp/tmp.AfCM497YEe/question_card.shitae","bytes":"10847","ms":"5"}
+{"ts_ms":1797699107895,"event":"drop","target":"qc-skip","at":"Before"}
+{"ts_ms":1797699109229,"event":"drop","target":"qc-footer","at":"Onto"}
+{"ts_ms":1797699110645,"event":"drop","target":"qc-title","at":"Onto"}
+{"ts_ms":1797699113889,"event":"save","document":"/tmp/tmp.AfCM497YEe/question_card.shitae","bytes":"11044","ms":"3"}
+{"ts_ms":1797699115421,"event":"save","document":"/tmp/tmp.AfCM497YEe/question_card.shitae","bytes":"10847","ms":"3"}
+{"event":"gen","out":"/tmp/tmp.AfCM497YEe/B.rs"}

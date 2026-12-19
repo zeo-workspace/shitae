@@ -5,7 +5,29 @@ All notable changes to Shitae are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.2] — 2026-12-19
+
+### Added
+
+- **Start screen**: `shitae` without a file opens a window to start a new design (empty screen,
+  question card or message list), open one, or go back to a recent one. It used to print a usage
+  error and leave.
+- **Desktop entry**: Shitae is in the applications menu, with an icon, and `.shitae` files open with
+  it.
+- **Open another design** from the editor: `ctrl+o`, or a click on the name 下絵 Shitae.
+- `shitae --help` and `shitae --version`.
+- **Margins, minimum and maximum sizes, and scrolling**, in the inspector's new Margin and Limits
+  sections, on the canvas and in the generated code. `examples/message_list.shitae` shows them.
+
+### Changed
+
+- A design without its `.fixtures.ron` file opens with one empty example. It used to be refused.
+- The States gallery keeps hover and scroll apart per state.
+
+### Fixed
+
+- **Words typed in a bound text field become text**: `Skip` was refused as an unknown name because
+  it had no quotes. `bind` on a fixed text no longer fails either: it keeps the words, quoted.
 
 ## [0.0.1] — 2026-12-19
 

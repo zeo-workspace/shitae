@@ -25,7 +25,7 @@ pub struct ViewWriter {
     /// Imports the printed code needs; only these are emitted.
     pub uses: BTreeSet<&'static str>,
     components: Option<ComponentCrate>,
-    /// The position variable of each enclosing repeat that has hover styles inside.
+    /// The position variable of each enclosing repeat that has an id to make unique inside.
     positions: Vec<String>,
 }
 
@@ -33,9 +33,9 @@ fn indent(depth: usize) -> String {
     "    ".repeat(depth)
 }
 
-/// Whether the node or anything under it changes with the pointer.
-fn hovers(node: &Node) -> bool {
-    !node.hover.is_empty() || node.children.iter().any(hovers)
+/// Whether the node or anything under it needs an id: GPUI keeps hover and scroll state by it.
+fn needs_id(node: &Node) -> bool {
+    !node.hover.is_empty() || node.scrolls() || node.children.iter().any(needs_id)
 }
 
 fn unstyled(node: &Node) -> bool {
@@ -59,9 +59,8 @@ impl ViewWriter {
         }
     }
 
-    /// An id no other instance of the node has: GPUI keeps the hover state by id, and without
-    /// one the style sticks or never shows.
-    fn hover_id(&mut self, node: &Node) -> String {
+    /// An id no other instance of the node has: GPUI keeps hover and scroll state by id.
+    fn element_id(&mut self, node: &Node) -> String {
         match self.positions.as_slice() {
             [] => format!("{:?}", node.id),
             [position] => format!("({:?}, {position})", node.id),
@@ -186,6 +185,12 @@ impl ViewWriter {
                 format!("div()\n{pad}.child({call})")
             }
         };
+        // The scroll calls exist only on an element that already has its id.
+        let scrolls = node.scrolls();
+        if scrolls {
+            self.uses.insert("InteractiveElement");
+            out.push_str(&format!("\n{pad}.id({})", self.element_id(node)));
+        }
         for op in &node.style {
             out.push_str(&format!("\n{pad}{}", self.op(op)?));
         }
@@ -202,10 +207,10 @@ impl ViewWriter {
         if !node.hover.is_empty() {
             self.uses.insert("InteractiveElement");
             let ops = self.ops(&node.hover)?;
-            let id = self.hover_id(node);
-            out.push_str(&format!(
-                "\n{pad}.id({id})\n{pad}.hover(|style| style{ops})"
-            ));
+            if !scrolls {
+                out.push_str(&format!("\n{pad}.id({})", self.element_id(node)));
+            }
+            out.push_str(&format!("\n{pad}.hover(|style| style{ops})"));
         }
         for child in &node.children {
             out.push_str(&format!("\n{pad}{}", self.child(child, depth + 1)?));
@@ -263,7 +268,7 @@ impl ViewWriter {
         if let Some(index) = &repeat.index {
             self.scope.push(index.clone(), PropType::Int);
         }
-        let position = hovers(child).then(|| format!("at_{}", self.positions.len()));
+        let position = needs_id(child).then(|| format!("at_{}", self.positions.len()));
         self.positions.extend(position.clone());
         // With an index the condition needs its `let`, so it stays inside the one closure.
         let filtered = child.when.is_some() && repeat.index.is_none();

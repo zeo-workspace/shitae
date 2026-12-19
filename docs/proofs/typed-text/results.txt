@@ -1,0 +1,10 @@
+bind keeps the word, quoted: yes
+words become text: yes
+no edit refused: yes
+outline: outline at y 156: yes
+outline: outline at y 306: yes
+outline-scrolled: outline at y 156: yes
+outline-scrolled: outline at y 306: yes
+saved one more \bM\(: yes
+saved one more MaxH\(Px\(158: yes
+saved one more ScrollX: yes

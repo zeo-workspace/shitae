@@ -4652,7 +4652,7 @@ dependencies = [
 
 [[package]]
 name = "shitae"
-version = "0.0.0"
+version = "0.0.2"
 dependencies = [
  "gpui",
  "gpui_platform",
@@ -4662,11 +4662,11 @@ dependencies = [
 
 [[package]]
 name = "shitae-component"
-version = "0.0.0"
+version = "0.0.2"
 
 [[package]]
 name = "shitae-doc"
-version = "0.0.0"
+version = "0.0.2"
 dependencies = [
  "ron",
  "serde",
@@ -4675,7 +4675,7 @@ dependencies = [
 
 [[package]]
 name = "shitae-kit-gpui"
-version = "0.0.0"
+version = "0.0.2"
 dependencies = [
  "gpui",
 ]
@@ -4690,7 +4690,7 @@ dependencies = [
 
 [[package]]
 name = "shitae-render"
-version = "0.0.0"
+version = "0.0.2"
 dependencies = [
  "gpui",
  "shitae-doc",

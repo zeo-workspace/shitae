@@ -1,12 +1,12 @@
 //! The inspector's building blocks: reading a node's current op, and the two pickers every
 //! style field is made of (a scale stepper and a theme-color cycle).
 
-use gpui::{AnyElement, Context};
-use shitae_doc::style::Color;
+use gpui::{AnyElement, Context, IntoElement, ParentElement, Styled, div, rgb};
+use shitae_doc::style::{Color, Size};
 use shitae_doc::{EditCommand, Node, StyleOp};
 
 use crate::editor::Editor;
-use crate::widgets::stepper;
+use crate::widgets::{BOUND, command_button, stepper};
 
 pub fn find<T>(node: &Node, pick: impl Fn(&StyleOp) -> Option<T>) -> Option<T> {
     node.style.iter().find_map(pick)
@@ -99,4 +99,64 @@ pub fn color_picker(
         None => "none".to_owned(),
     };
     stepper(id, shown, previous, next, None, cx)
+}
+
+/// The buttons of one width or height; `absent` is what no op at all reads as.
+pub fn size_controls(
+    id: &str,
+    absent: &'static str,
+    current: Option<Size>,
+    make: fn(Size) -> StyleOp,
+    ops: &Ops,
+    cx: &mut Context<Editor>,
+) -> Vec<AnyElement> {
+    let mut controls = vec![
+        command_button(
+            format!("{id}-auto"),
+            absent,
+            current.is_none(),
+            current.as_ref().and(ops.clear(make(Size::Auto))),
+            cx,
+        )
+        .into_any_element(),
+        command_button(
+            format!("{id}-fill"),
+            "fill",
+            current == Some(Size::Full),
+            ops.set(make(Size::Full)),
+            cx,
+        )
+        .into_any_element(),
+    ];
+    match current {
+        Some(Size::Px(value)) => controls.extend(stepper(
+            &format!("{id}-px"),
+            format!("{value:.0} px"),
+            (value > 8.0)
+                .then(|| ops.set(make(Size::Px(value - 8.0))))
+                .flatten(),
+            ops.set(make(Size::Px(value + 8.0))),
+            None,
+            cx,
+        )),
+        // Bound to data: shown, not editable here.
+        Some(Size::Share(source)) => controls.push(
+            div()
+                .text_xs()
+                .text_color(rgb(BOUND))
+                .child(format!("share {source}"))
+                .into_any_element(),
+        ),
+        _ => controls.push(
+            command_button(
+                format!("{id}-px"),
+                "px",
+                false,
+                ops.set(make(Size::Px(240.0))),
+                cx,
+            )
+            .into_any_element(),
+        ),
+    }
+    controls
 }

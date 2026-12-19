@@ -4652,7 +4652,7 @@ dependencies = [
 
 [[package]]
 name = "shitae"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "gpui",
  "gpui_platform",
@@ -4662,11 +4662,11 @@ dependencies = [
 
 [[package]]
 name = "shitae-component"
-version = "0.0.1"
+version = "0.0.2"
 
 [[package]]
 name = "shitae-doc"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "ron",
  "serde",
@@ -4675,7 +4675,7 @@ dependencies = [
 
 [[package]]
 name = "shitae-equiv"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "gpui",
  "gpui_platform",
@@ -4687,7 +4687,7 @@ dependencies = [
 
 [[package]]
 name = "shitae-gen"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "shitae-doc",
  "shitae-kit-gpui",
@@ -4697,14 +4697,14 @@ dependencies = [
 
 [[package]]
 name = "shitae-kit-gpui"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "gpui",
 ]
 
 [[package]]
 name = "shitae-launch"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "syn 2.0.119",
  "thiserror 2.0.21",
@@ -4712,7 +4712,7 @@ dependencies = [
 
 [[package]]
 name = "shitae-render"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "gpui",
  "shitae-doc",
