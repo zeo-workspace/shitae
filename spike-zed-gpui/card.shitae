@@ -1,0 +1,21 @@
+// Two Zed components (`ui::Button`, `ui::Label`) inside a layout drawn by Shitae.
+(
+    shitae: 1,
+    name: "card",
+    props: [(name: "note", ty: Text), (name: "skip", ty: Text), (name: "answer", ty: Text), (name: "yes", ty: Bool), (name: "no", ty: Bool)],
+    root: (
+        id: "card", name: "Card", kind: Column,
+        style: [W(Px(400.0)), P(S3), Gap(S2), Rounded(Lg), Border(W1), BorderColor(Theme("border")), Bg(Theme("surface")), TextColor(Theme("text"))],
+        children: [
+            (id: "own", name: "own text", kind: Text(Literal("Drawn by Shitae"))),
+            (id: "note", name: "note", kind: Component(name: "zed_label", props: {"text": "props.note"})),
+            (
+                id: "row", name: "row", kind: Row, style: [Gap(S2), Justify(End)],
+                children: [
+                    (id: "skip", name: "skip", kind: Component(name: "zed_button", props: {"label": "props.skip", "primary": "props.no"})),
+                    (id: "answer", name: "answer", kind: Component(name: "zed_button", props: {"label": "props.answer", "primary": "props.yes"})),
+                ],
+            ),
+        ],
+    ),
+)

@@ -1,0 +1,18 @@
+[package]
+name = "shitae-gen"
+description = "Prints a Shitae document as GPUI Rust: a props struct and one view function."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+shitae-doc.workspace = true
+shitae-kit-gpui.workspace = true
+# The components' signatures, read by the same scanner the launcher uses, so the call the
+# generator prints and the adapter the launcher writes cannot disagree on argument order.
+shitae-launch = { path = "../shitae-launch" }
+thiserror.workspace = true
+
+[lints]
+workspace = true

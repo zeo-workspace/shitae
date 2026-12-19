@@ -1,0 +1,16 @@
+# Written from Cargo.toml.in by build.sh; @ZED@ is a Zed or Zeo source tree.
+# A workspace of its own: Shitae's stays on crates.io GPUI and Apache-2.0, this one is built on
+# the tree's GPUI and is GPL.
+[workspace]
+resolver = "3"
+members = ["app"]
+
+# Both GPUIs call themselves 0.3.0, so Shitae's `=0.3.0` accepts the tree's own copy
+# (docs/spikes/M6-ZED-GPUI.md).
+[patch.crates-io]
+gpui = { path = "@ZED@/gpui/crates/gpui" }
+gpui_platform = { path = "@ZED@/gpui/crates/gpui_platform" }
+@ZED_PATCHES@
+
+[profile.dev]
+debug = "none"

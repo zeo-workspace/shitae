@@ -1,0 +1,16 @@
+  0.22s  INFO -----------------------------------------------------------------
+                Serving your app: spike-app! 🚀
+                • Press [33m`ctrl+c`[0m to exit the server
+                • Press [33m`r`[0m to rebuild the app
+                • Press [33m`p`[0m to toggle automatic rebuilds
+                • Press [33m`v`[0m to toggle verbose logging
+                • Press [33m`/`[0m for more commands and shortcuts
+               ----------------------------------------------------------------
+ 11.29s  INFO Build completed successfully in [33m11.09s[0m, launching app! 💫
+ 11.63s ERROR {"event":"start","call":"hot"}
+ 11.63s ERROR MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+ 11.63s ERROR MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+ 11.86s ERROR {"event":"row_render","ts_ms":1797659586326,"label":"Postgres in a container"}
+ 11.87s ERROR {"event":"row_render","ts_ms":1797659586340,"label":"Postgres in a container"}
+ 15.51s  INFO Hot-patching: [32mwidgets/src/sedsPH4WK[0m took [33m284ms[0m
+ 15.52s ERROR {"event":"row_render","ts_ms":1797659589988,"label":"Patched across crates: Postgres"}

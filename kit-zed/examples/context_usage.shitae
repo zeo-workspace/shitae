@@ -1,0 +1,97 @@
+// Zeo's "Context Usage" card (patch series, `context_usage_card.rs`), drawn with Zed's own
+// controls and theme colors. The Zeo view is generated from this file:
+//   shitae-gen <this file> --out <context_usage_view.rs> --kit zed
+(
+    shitae: 1,
+    name: "context_usage",
+    props: [
+        (name: "ready", ty: Bool),
+        // What the card says instead of the numbers: still loading, or why it failed.
+        (name: "note", ty: Text),
+        (name: "failed", ty: Bool),
+        (name: "full", ty: Text),
+        (name: "tokens", ty: Text),
+        (name: "estimated", ty: Bool),
+        (name: "categories", ty: List([
+            (name: "name", ty: Text),
+            (name: "tokens", ty: Text),
+            // Ten-thousandths of the window.
+            (name: "share", ty: Int),
+            // A position in the theme's accents; -1 is the agent's own instructions, muted.
+            (name: "paint", ty: Int),
+        ])),
+        (name: "on_report", ty: Handler),
+        (name: "on_hide", ty: Handler),
+    ],
+    root: (
+        id: "cu-root", name: "ContextUsage", kind: Column,
+        style: [P(S2), Gap(S1p5), Rounded(Md), Border(W1), BorderColor(Theme("border")), Bg(Theme("panel_background")), Shadow(Sm)],
+        children: [
+            (
+                id: "cu-header", name: "header", kind: Row, style: [W(Full), Justify(Between)],
+                children: [
+                    (
+                        id: "cu-title-side", name: "title side", kind: Row, style: [Gap(S2)],
+                        children: [
+                            (id: "cu-title", name: "title", kind: Component(name: "label", props: {"text": "\"Context Usage\"", "size": "\"small\""})),
+                            (id: "cu-report", name: "view report", kind: Component(name: "button", props: {"id": "\"context-usage-view-report\"", "label": "\"View Report\"", "size": "\"small\"", "color": "\"muted\"", "disabled": "!props.ready", "tooltip": "\"Open the full report in an editor tab\"", "on_click": "props.on_report"})),
+                        ],
+                    ),
+                    (id: "cu-hide", name: "hide", kind: Component(name: "icon_button", props: {"id": "\"context-usage-hide\"", "icon": "\"dash\"", "size": "\"small\"", "color": "\"muted\"", "aria_label": "\"Hide Context Usage\"", "tooltip": "\"Hide Context Usage\"", "on_click": "props.on_hide"})),
+                ],
+            ),
+            (id: "cu-loading", name: "loading", when: Some("!props.ready && !props.failed"), kind: Component(name: "label", props: {"text": "props.note", "size": "\"small\"", "color": "\"muted\""})),
+            (id: "cu-error", name: "error", when: Some("props.failed"), kind: Component(name: "label", props: {"text": "props.note", "size": "\"small\"", "color": "\"error\""})),
+            (
+                id: "cu-body", name: "body", kind: Column, style: [Gap(S1p5)], when: Some("props.ready"),
+                children: [
+                    (
+                        id: "cu-totals", name: "totals", kind: Row, style: [W(Full), Justify(Between)],
+                        children: [
+                            (id: "cu-full", name: "full", kind: Component(name: "label", props: {"text": "props.full", "size": "\"xsmall\"", "color": "\"muted\""})),
+                            (id: "cu-tokens", name: "tokens", kind: Component(name: "label", props: {"text": "props.tokens", "size": "\"xsmall\"", "color": "\"muted\""})),
+                        ],
+                    ),
+                    (
+                        id: "cu-bar", name: "bar", kind: Row,
+                        style: [W(Full), H(Px(6.0)), Gap(S1px), Rounded(Sm), OverflowHidden, Bg(Theme("element_background"))],
+                        children: [
+                            (
+                                id: "cu-segment", name: "segment", kind: Div, when: Some("c.share > 0"),
+                                style: [H(Full), W(Share("c.share")), FlexNone, Bg(Palette("c.paint"))],
+                                variants: [(when: "c.paint < 0", style: [Bg(Theme("text_muted"))])],
+                                repeat: Some((over: "props.categories", item: "c")),
+                            ),
+                        ],
+                    ),
+                    (
+                        id: "cu-rows", name: "rows", kind: Column,
+                        children: [
+                            (
+                                id: "cu-row", name: "row", kind: Row,
+                                style: [W(Full), Px(S1), Py(S0p5), Justify(Between), Rounded(Sm)],
+                                hover: [Bg(Theme("element_hover"))],
+                                repeat: Some((over: "props.categories", item: "c")),
+                                children: [
+                                    (
+                                        id: "cu-row-name", name: "name side", kind: Row, style: [Gap(S2)],
+                                        children: [
+                                            (
+                                                id: "cu-swatch", name: "swatch", kind: Div,
+                                                style: [W(Px(10.0)), H(Px(10.0)), Rounded(Xs), FlexNone, Bg(Palette("c.paint"))],
+                                                variants: [(when: "c.paint < 0", style: [Bg(Theme("text_muted"))])],
+                                            ),
+                                            (id: "cu-name", name: "name", kind: Component(name: "label", props: {"text": "c.name", "size": "\"small\""})),
+                                        ],
+                                    ),
+                                    (id: "cu-count", name: "count", kind: Component(name: "label", props: {"text": "c.tokens", "size": "\"small\"", "color": "\"muted\""})),
+                                ],
+                            ),
+                        ],
+                    ),
+                    (id: "cu-estimated", name: "estimated", when: Some("props.estimated"), kind: Component(name: "label", props: {"text": "\"Estimated while the agent works. Reopen the card when the turn ends for the full count.\"", "size": "\"xsmall\"", "color": "\"muted\""})),
+                ],
+            ),
+        ],
+    ),
+)

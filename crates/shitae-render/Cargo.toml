@@ -1,0 +1,21 @@
+[package]
+name = "shitae-render"
+description = "Draws a Shitae document with GPUI at runtime, from a fixture, with no compile."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gpui.workspace = true
+shitae-doc.workspace = true
+shitae-kit-gpui.workspace = true
+# Only for the project launcher: routes component calls through Subsecond's jump table. Not
+# a new crate in the graph: gpui's own `hot-reload` feature pins it at this version.
+subsecond = { workspace = true, optional = true }
+
+[features]
+hot-reload = ["dep:subsecond", "gpui/hot-reload"]
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+an unsaved edit is kept outside the project: yes
+the document is untouched after kill -9: yes
+the next start offers the edits: yes
+an edit while offered does not overwrite them: yes
+Restore puts them back: yes
+saved: the document changed: yes
+saved: nothing is kept any more: yes
+Discard drops them: yes
+nothing is kept after Discard: yes
+the outside change stays: yes
+a component panic ends the editor: yes
+the process is gone: yes
+the edit that led to it is kept: yes
+and offered at the next start: yes

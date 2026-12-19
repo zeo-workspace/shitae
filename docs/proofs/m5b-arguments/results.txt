@@ -1,0 +1,3 @@
+B: label bound to props.title, recommended unset, selected kept: yes
+C == A after undo x2: yes
+launcher alive at the end: yes

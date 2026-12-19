@@ -1,0 +1,12 @@
+# M0 spike: does upstream GPUI hot reload (Subsecond) patch a render on Linux,
+# with GPUI from crates.io — the dependency a standalone Shitae would have?
+[package]
+name = "shitae-spike-hot-reload"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+gpui = { version = "=0.3.0", features = ["hot-reload"] }
+gpui_platform = { version = "=0.3.0", features = ["x11", "wayland"] }

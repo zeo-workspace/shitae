@@ -1,0 +1,203 @@
+--- A	2026-12-19 10:26:28.069599735 -0300
++++ B	2026-12-19 10:26:35.429352872 -0300
+@@ -45,6 +45,10 @@
+             name: "on_answer",
+             ty: Handler,
+         ),
++        (
++            name: "subtitle",
++            ty: Text,
++        ),
+     ],
+     root: (
+         id: "qc-root",
+@@ -118,7 +122,7 @@
+             (
+                 id: "qc-title",
+                 name: "title",
+-                kind: Text(Bind("props.title")),
++                kind: Text(Bind("props.subtitle")),
+                 style: [
+                     Weight(Medium),
+                 ],
+@@ -129,6 +133,12 @@
+                             TextColor(Theme("text_muted")),
+                         ],
+                     ),
++                    (
++                        when: "props.options[props.selected].recommended",
++                        style: [
++                            Bg(Theme("background")),
++                        ],
++                    ),
+                 ],
+             ),
+             (
+--- A.fixtures	2026-12-19 10:26:28.070297560 -0300
++++ B.fixtures	2026-12-19 10:26:35.429770934 -0300
+@@ -4,68 +4,139 @@
+         (
+             name: "default",
+             props: {
+-                "title": "Which database should the integration tests use?",
++                "answered": false,
++                "focused": -1,
++                "hovered": -1,
+                 "options": [
+-                    {"label": "Postgres in a container", "recommended": true},
+-                    {"label": "SQLite in memory", "recommended": false},
+-                    {"label": "Mock the repository", "recommended": false},
++                    {
++                        "label": "Postgres in a container",
++                        "recommended": true,
++                    },
++                    {
++                        "label": "SQLite in memory",
++                        "recommended": false,
++                    },
++                    {
++                        "label": "Mock the repository",
++                        "recommended": false,
++                    },
+                 ],
+-                "selected": 0, "hovered": -1, "focused": -1, "answered": false,
++                "selected": 0,
++                "subtitle": "",
++                "title": "Which database should the integration tests use?",
+             },
+         ),
+         (
+             name: "hovered",
+             props: {
+-                "title": "Which database should the integration tests use?",
++                "answered": false,
++                "focused": -1,
++                "hovered": 1,
+                 "options": [
+-                    {"label": "Postgres in a container", "recommended": true},
+-                    {"label": "SQLite in memory", "recommended": false},
+-                    {"label": "Mock the repository", "recommended": false},
++                    {
++                        "label": "Postgres in a container",
++                        "recommended": true,
++                    },
++                    {
++                        "label": "SQLite in memory",
++                        "recommended": false,
++                    },
++                    {
++                        "label": "Mock the repository",
++                        "recommended": false,
++                    },
+                 ],
+-                "selected": 0, "hovered": 1, "focused": -1, "answered": false,
++                "selected": 0,
++                "subtitle": "",
++                "title": "Which database should the integration tests use?",
+             },
+         ),
+         (
+             name: "keyboard focus",
+             props: {
+-                "title": "Which database should the integration tests use?",
++                "answered": false,
++                "focused": 0,
++                "hovered": -1,
+                 "options": [
+-                    {"label": "Postgres in a container", "recommended": true},
+-                    {"label": "SQLite in memory", "recommended": false},
+-                    {"label": "Mock the repository", "recommended": false},
++                    {
++                        "label": "Postgres in a container",
++                        "recommended": true,
++                    },
++                    {
++                        "label": "SQLite in memory",
++                        "recommended": false,
++                    },
++                    {
++                        "label": "Mock the repository",
++                        "recommended": false,
++                    },
+                 ],
+-                "selected": 0, "hovered": -1, "focused": 0, "answered": false,
++                "selected": 0,
++                "subtitle": "",
++                "title": "Which database should the integration tests use?",
+             },
+         ),
+         (
+             name: "long title",
+             props: {
+-                "title": "The migration renames orders.total to orders.amount_cents and three services still read the old column. Which order should the rollout take?",
++                "answered": false,
++                "focused": -1,
++                "hovered": -1,
+                 "options": [
+-                    {"label": "Dual-write first", "recommended": true},
+-                    {"label": "Readers first", "recommended": false},
++                    {
++                        "label": "Dual-write first",
++                        "recommended": true,
++                    },
++                    {
++                        "label": "Readers first",
++                        "recommended": false,
++                    },
+                 ],
+-                "selected": 0, "hovered": -1, "focused": -1, "answered": false,
++                "selected": 0,
++                "subtitle": "",
++                "title": "The migration renames orders.total to orders.amount_cents and three services still read the old column. Which order should the rollout take?",
+             },
+         ),
+         (
+             name: "single option",
+             props: {
++                "answered": false,
++                "focused": -1,
++                "hovered": -1,
++                "options": [
++                    {
++                        "label": "Yes, run it locally",
++                        "recommended": false,
++                    },
++                ],
++                "selected": 0,
++                "subtitle": "",
+                 "title": "Run the full suite before pushing?",
+-                "options": [{"label": "Yes, run it locally", "recommended": false}],
+-                "selected": 0, "hovered": -1, "focused": -1, "answered": false,
+             },
+         ),
+         (
+             name: "answered",
+             props: {
+-                "title": "Which database should the integration tests use?",
++                "answered": true,
++                "focused": -1,
++                "hovered": -1,
+                 "options": [
+-                    {"label": "Postgres in a container", "recommended": true},
+-                    {"label": "SQLite in memory", "recommended": false},
+-                    {"label": "Mock the repository", "recommended": false},
++                    {
++                        "label": "Postgres in a container",
++                        "recommended": true,
++                    },
++                    {
++                        "label": "SQLite in memory",
++                        "recommended": false,
++                    },
++                    {
++                        "label": "Mock the repository",
++                        "recommended": false,
++                    },
+                 ],
+-                "selected": 0, "hovered": -1, "focused": -1, "answered": true,
++                "selected": 0,
++                "subtitle": "",
++                "title": "Which database should the integration tests use?",
+             },
+         ),
+     ],

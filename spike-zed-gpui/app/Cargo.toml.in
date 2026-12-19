@@ -1,0 +1,15 @@
+[package]
+name = "spike-zed-gpui"
+version = "0.0.0"
+edition = "2024"
+publish = false
+# Links Zed's `ui` and `theme`, which are GPL.
+license = "GPL-3.0-or-later"
+
+[dependencies]
+# Asked for exactly as Shitae does; the workspace's patch redirects both. Named here because
+# the `IntoElement` derive expands to `::gpui`.
+gpui = "=0.3.0"
+shitae = { path = "../../crates/shitae" }
+theme = { path = "@ZED@/crates/theme" }
+ui = { path = "@ZED@/crates/ui" }

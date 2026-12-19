@@ -1,0 +1,5 @@
+# The M5 example project: a crate of Rust components a Shitae document places. Its own
+# workspace, as a real project's would be; `shitae-launch` writes `shitae-launcher/` here.
+[workspace]
+resolver = "3"
+members = ["components", "shitae-launcher"]

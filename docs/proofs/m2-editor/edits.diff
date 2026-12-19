@@ -1,0 +1,20 @@
+--- A	2026-12-19 10:26:16.184177301 -0300
++++ B	2026-12-19 10:26:19.070889179 -0300
+@@ -134,14 +134,14 @@
+             (
+                 // PROOF: the rows.
+                 id: "qc-options",
+-                name: "options",
++                name: "choices",
+                 kind: Column,
+                 style: [
+-                    Gap(S1),
++                    Gap(S1p5),
+                     Px(S2),
+                     Py(S1p5),
+                     Rounded(Md),
+-                    Bg(Theme("panel")),
++                    Bg(Theme("element_hover")),
+                 ],
+                 when: Some("!props.answered"),
+                 children: [

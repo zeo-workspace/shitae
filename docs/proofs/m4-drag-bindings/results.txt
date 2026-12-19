@@ -1,0 +1,9 @@
+drops logged: 3
+answer now before skip in the footer: yes
+palette Text inserted inside the footer: yes
+kicker moved from the header to the root, after the title: yes / yes
+title bound to props.options[props.selected].label: yes
+title shown when !props.answered: yes
+the edited document still generates Rust: yes
+C == A after undo x5: yes
+app alive at the end: yes

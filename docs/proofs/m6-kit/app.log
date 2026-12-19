@@ -1,0 +1,3 @@
+{"ts_ms":1797696155728,"event":"start","version":"0.0.0","document":"<work>/context_usage.shitae","fixtures":"<work>/context_usage.fixtures.ron","components":"button,icon,icon_button,label"}
+{"ts_ms":1797696155880,"event":"zed_theme","name":"One Dark"}
+{"ts_ms":1797696156102,"event":"load","document":"<work>/context_usage.shitae","warnings":"0","ms":"1"}

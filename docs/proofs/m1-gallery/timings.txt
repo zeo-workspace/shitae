@@ -1,0 +1,3 @@
+load_warnings=0
+save_to_reload_ms=206
+reload_failures=1 (one expected: the broken save)

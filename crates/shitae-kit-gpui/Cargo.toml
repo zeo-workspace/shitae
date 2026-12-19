@@ -1,0 +1,13 @@
+[package]
+name = "shitae-kit-gpui"
+description = "What Shitae's generated code needs at runtime with plain GPUI: the theme colors."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gpui.workspace = true
+
+[lints]
+workspace = true

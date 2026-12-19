@@ -1,0 +1,1 @@
+(fixtures: [(name: "default", props: {"note": "Drawn by Zed's ui::Label", "skip": "Skip", "answer": "Answer", "yes": true, "no": false})])

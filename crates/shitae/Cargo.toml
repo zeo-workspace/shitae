@@ -1,0 +1,20 @@
+[package]
+name = "shitae"
+description = "Shitae, a visual designer for GPUI: layers, canvas, inspector, States gallery."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gpui.workspace = true
+gpui_platform.workspace = true
+shitae-doc.workspace = true
+shitae-render.workspace = true
+
+[features]
+# For a project launcher only: hot-patched Rust components (docs/spikes/M5-CROSS-CRATE.md).
+hot-reload = ["shitae-render/hot-reload"]
+
+[lints]
+workspace = true

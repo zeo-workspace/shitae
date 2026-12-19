@@ -1,0 +1,11 @@
+Red probe, 2026-12-18: crates/shitae-render/src/apply.rs changed by hand so Rounded(Md) draws rounded_lg in the interpreter only (reverted afterwards); scripts/m3-equivalence.sh then said:
+
+{"event":"gen_fresh","out":"crates/shitae-equiv/src/generated/question_card.rs"}
+default: 15.3516 differing pixels, 3116 colors in the drawing -> DIFFERENT
+hovered: 15.3516 differing pixels, 3160 colors in the drawing -> DIFFERENT
+keyboard focus: 15.3516 differing pixels, 3119 colors in the drawing -> DIFFERENT
+long title: 15.3516 differing pixels, 3108 colors in the drawing -> DIFFERENT
+single option: 15.3516 differing pixels, 1880 colors in the drawing -> DIFFERENT
+answered: 0 differing pixels, 1793 colors in the drawing -> equal
+control (default vs hovered): 464.124 differing pixels -> the test sees differences
+exit=1

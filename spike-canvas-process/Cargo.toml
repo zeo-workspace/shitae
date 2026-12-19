@@ -1,0 +1,20 @@
+# Could the canvas live in its own process, so a component that crashes does not take the
+# editor down? Measures a frame drawn off screen by a child process and what a crash costs.
+[workspace]
+
+[package]
+name = "spike-canvas-process"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+gpui = { version = "=0.3.0", features = ["test-support"] }
+gpui_platform = { version = "=0.3.0", features = ["test-support"] }
+gpui_renderer_wgpu = "=0.3.0"
+shitae-doc = { path = "../crates/shitae-doc" }
+shitae-render = { path = "../crates/shitae-render" }
+
+[profile.dev]
+debug = "none"

@@ -1,0 +1,13 @@
+[package]
+name = "shitae-component"
+description = "The #[component] marker: names a Rust function Shitae's project launcher may draw."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+proc-macro = true
+
+[lints]
+workspace = true

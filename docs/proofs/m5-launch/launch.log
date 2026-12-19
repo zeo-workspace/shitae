@@ -1,0 +1,23 @@
+{"ts_ms":1797687164275,"event":"launcher_written","dir":"~/Projetos/Pessoais/zeo-workspace/shitae/examples/question-card-project/shitae-launcher","components":"option_row"}
+{"ts_ms":1797687164275,"event":"dx_exec","dx":"~/.cargo/bin/dx"}
+  0.31s  INFO -----------------------------------------------------------------
+                Serving your app: shitae-launcher! 🚀
+                • Press [33m`ctrl+c`[0m to exit the server
+                • Press [33m`r`[0m to rebuild the app
+                • Press [33m`p`[0m to toggle automatic rebuilds
+                • Press [33m`v`[0m to toggle verbose logging
+                • Press [33m`/`[0m for more commands and shortcuts
+               ----------------------------------------------------------------
+ 14.73s  INFO Build completed successfully in [33m14.46s[0m, launching app! 💫
+ 15.06s ERROR {"ts_ms":1797687179134,"event":"start","version":"0.0.0","document":"~/Projetos/Pessoais/zeo-workspace/shitae/examples/question-card-project/question_card.shitae","fixtures":"~/Projetos/Pessoais/zeo-workspace/shitae/examples/question-card-project/question_card.fixtures.ron","components":"option_row"}
+ 15.06s ERROR MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+ 15.06s ERROR MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+ 15.29s ERROR {"ts_ms":1797687179606,"event":"load","document":"~/Projetos/Pessoais/zeo-workspace/shitae/examples/question-card-project/question_card.shitae","warnings":"0","ms":"1"}
+ 15.29s ERROR {"event":"option_row_render","tag":"Recommended"}
+ 15.44s ERROR {"event":"option_row_render","tag":"Recommended"}
+ 18.91s  INFO Hot-patching: [32mcomponents/src/option_row.rs[0m took [33m363ms[0m
+ 18.93s ERROR {"event":"option_row_render","tag":"Suggested by Rust"}
+ 20.02s ERROR {"event":"option_row_render","tag":"Suggested by Rust"}
+ 20.02s ERROR {"event":"option_row_render","tag":"Suggested by Rust"}
+ 20.02s ERROR {"event":"option_row_render","tag":"Suggested by Rust"}
+ 20.02s ERROR {"event":"option_row_render","tag":"Suggested by Rust"}

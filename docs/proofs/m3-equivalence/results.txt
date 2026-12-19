@@ -1,0 +1,14 @@
+default: 0 differing pixels, 3118 colors in the drawing -> equal
+hovered: 0 differing pixels, 3162 colors in the drawing -> equal
+keyboard focus: 0 differing pixels, 3120 colors in the drawing -> equal
+long title: 0 differing pixels, 3110 colors in the drawing -> equal
+single option: 0 differing pixels, 1882 colors in the drawing -> equal
+answered: 0 differing pixels, 1793 colors in the drawing -> equal
+control (default vs hovered): 464.124 differing pixels -> the test sees differences
+component default: 0 differing pixels, 3118 colors in the drawing -> equal
+component hovered: 0 differing pixels, 3162 colors in the drawing -> equal
+component keyboard focus: 0 differing pixels, 3120 colors in the drawing -> equal
+component long title: 0 differing pixels, 3110 colors in the drawing -> equal
+component single option: 0 differing pixels, 1882 colors in the drawing -> equal
+component answered: 0 differing pixels, 1793 colors in the drawing -> equal
+component control (default vs hovered): 464.124 differing pixels -> the test sees differences

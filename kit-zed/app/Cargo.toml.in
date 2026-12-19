@@ -1,0 +1,30 @@
+[package]
+name = "shitae-kit-zed"
+version = "0.0.0"
+edition = "2024"
+publish = false
+default-run = "shitae-kit-zed"
+# Links Zed's `ui`, `theme` and `assets`, which are GPL.
+license = "GPL-3.0-or-later"
+
+[dependencies]
+# Named here because the `IntoElement` derive expands to `::gpui`.
+gpui = "=0.3.0"
+gpui_platform = "=0.3.0"
+shitae = { path = "../../crates/shitae" }
+shitae-doc = { path = "../../crates/shitae-doc" }
+shitae-render = { path = "../../crates/shitae-render" }
+assets = { path = "@ZED@/crates/assets" }
+settings = { path = "@ZED@/crates/settings" }
+theme = { path = "@ZED@/crates/theme" }
+theme_settings = { path = "@ZED@/crates/theme_settings" }
+ui = { path = "@ZED@/crates/ui" }
+# Embeds the icons and fonts: a debug build would look for them under the working directory.
+util = { path = "@ZED@/crates/util", features = ["debug-embed"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

@@ -1,0 +1,72 @@
+// The six states of mockup 02. `hovered` / `focused` of -1 mean no row.
+(
+    fixtures: [
+        (
+            name: "default",
+            props: {
+                "title": "Which database should the integration tests use?",
+                "options": [
+                    {"label": "Postgres in a container", "recommended": true},
+                    {"label": "SQLite in memory", "recommended": false},
+                    {"label": "Mock the repository", "recommended": false},
+                ],
+                "selected": 0, "hovered": -1, "focused": -1, "answered": false,
+            },
+        ),
+        (
+            name: "hovered",
+            props: {
+                "title": "Which database should the integration tests use?",
+                "options": [
+                    {"label": "Postgres in a container", "recommended": true},
+                    {"label": "SQLite in memory", "recommended": false},
+                    {"label": "Mock the repository", "recommended": false},
+                ],
+                "selected": 0, "hovered": 1, "focused": -1, "answered": false,
+            },
+        ),
+        (
+            name: "keyboard focus",
+            props: {
+                "title": "Which database should the integration tests use?",
+                "options": [
+                    {"label": "Postgres in a container", "recommended": true},
+                    {"label": "SQLite in memory", "recommended": false},
+                    {"label": "Mock the repository", "recommended": false},
+                ],
+                "selected": 0, "hovered": -1, "focused": 0, "answered": false,
+            },
+        ),
+        (
+            name: "long title",
+            props: {
+                "title": "The migration renames orders.total to orders.amount_cents and three services still read the old column. Which order should the rollout take?",
+                "options": [
+                    {"label": "Dual-write first", "recommended": true},
+                    {"label": "Readers first", "recommended": false},
+                ],
+                "selected": 0, "hovered": -1, "focused": -1, "answered": false,
+            },
+        ),
+        (
+            name: "single option",
+            props: {
+                "title": "Run the full suite before pushing?",
+                "options": [{"label": "Yes, run it locally", "recommended": false}],
+                "selected": 0, "hovered": -1, "focused": -1, "answered": false,
+            },
+        ),
+        (
+            name: "answered",
+            props: {
+                "title": "Which database should the integration tests use?",
+                "options": [
+                    {"label": "Postgres in a container", "recommended": true},
+                    {"label": "SQLite in memory", "recommended": false},
+                    {"label": "Mock the repository", "recommended": false},
+                ],
+                "selected": 0, "hovered": -1, "focused": -1, "answered": true,
+            },
+        ),
+    ],
+)

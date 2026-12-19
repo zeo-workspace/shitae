@@ -1,0 +1,10 @@
+first_build_and_render_s=13
+call=hot
+new_label_drawn=yes
+edit_to_patched_render_ms=886
+renders_after_patch_with_old_label=0
+full_builds=1
+hot_patches=1
+app_pids_before=2776965 
+app_pids_after=2776965 
+same_process=yes

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shitae — Bindings</title>
+<link rel="stylesheet" href="shitae.css">
+<style>
+  .props div { display: grid; grid-template-columns: 1fr auto; padding: 4px 6px; border-radius: 4px; font: 12px var(--mono); }
+  .props div em { font-style: normal; color: var(--faint); }
+  .props div.used { color: var(--bound); }
+  .props div.on { background: var(--bound-soft); box-shadow: inset 2px 0 0 var(--bound); }
+  .b-outline { outline: 1.5px dashed var(--bound); outline-offset: 2px; border-radius: 3px; }
+  .b-tag { position: absolute; font: 10.5px var(--mono); color: var(--bound); white-space: nowrap; }
+  .rust-host { position: absolute; border: 1.5px dashed var(--warn); border-radius: 6px; pointer-events: none; }
+  .rust-tag { position: absolute; font: 10.5px var(--mono); color: var(--warn); white-space: nowrap; }
+  .log { font: 12px/1.7 var(--mono); padding: 8px 14px; color: var(--muted); }
+  .log b { color: var(--ok); font-weight: 400; } .log i { color: var(--warn); font-style: normal; }
+  .act { margin-top: 8px; display: flex; gap: 6px; }
+  .act span { border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; font-size: 12px; }
+</style></head>
+<body>
+<header class="titlebar">
+  <span class="brand"><span class="kanji">下絵</span>Shitae</span>
+  <span class="doc">designs/<b>question_card.shitae</b> in zeo-patches · agent_ui</span>
+  <nav class="modes"><span>Design</span><span>States</span><span class="on">Bindings</span></nav>
+  <div class="tb-right"><span class="pill">One Dark</span><span class="pill">100%</span></div>
+</header>
+
+<main class="ws" style="grid-template-columns: 264px 1fr 300px;">
+  <aside class="side">
+    <section class="sec" style="flex:1">
+      <h3>Props <small>QuestionCardProps</small></h3>
+      <div class="props">
+        <div class="used on">title<em>SharedString</em></div>
+        <div class="used">options<em>Vec&lt;QuestionOption&gt;</em></div>
+        <div class="used">selected<em>usize</em></div>
+        <div class="used">on_skip<em>ClickHandler</em></div>
+        <div class="used">on_answer<em>ClickHandler</em></div>
+        <div>answered<em>Option&lt;usize&gt;</em></div>
+      </div>
+      <p class="hint">The props struct is the contract with your code: Shitae generates it, your view fills it. A prop no element uses shows in grey.</p>
+    </section>
+    <section class="sec">
+      <h3>Rust components <small>linked from your crate</small></h3>
+      <div class="props">
+        <div>OptionRow<em>agent_ui</em></div>
+        <div>ThreadChip<em>agent_ui</em></div>
+      </div>
+      <p class="hint">Hand-written components render live through hot patching. Shitae places them but never edits them.</p>
+    </section>
+  </aside>
+
+  <section style="display:grid; grid-template-rows: 1fr 190px; min-height:0;">
+    <div class="canvas">
+      <div class="canvas-bar"><span class="pill">Fixture: default</span><span class="grow"></span><span>Bound values are outlined in violet</span></div>
+      <div class="qcard" style="left: 300px; top: 110px;">
+        <div class="qhead"><i>?</i>Claude is asking</div>
+        <div class="qtitle b-outline">Which database should the integration tests use?</div>
+        <div class="qopts">
+          <div class="qopt on"><span class="r"></span>Postgres in a container<small>Recommended</small></div>
+          <div class="qopt"><span class="r"></span>SQLite in memory</div>
+          <div class="qopt"><span class="r"></span>Mock the repository</div>
+        </div>
+        <div class="qfoot"><span class="btn b-outline">Skip</span><span class="btn primary b-outline">Answer</span></div>
+      </div>
+      <span class="b-tag" style="left: 300px; top: 84px;">title ← props.title</span>
+      <div class="rust-host" style="left: 310px; top: 181px; width: 420px; height: 106px;"></div>
+      <span class="rust-tag" style="left: 742px; top: 186px;">OptionRow × 3 · Rust, hot-patched</span>
+      <span class="b-tag" style="left: 742px; top: 300px;">on_click ← props.on_skip, props.on_answer</span>
+    </div>
+    <div class="code">
+      <div class="code-tabs"><span class="on">Live components</span><span>Generated props.rs</span><span class="note">crates/agent_ui · dx serve, Linux x86_64</span></div>
+      <div class="log">
+        <div>18:42:07 &nbsp;watching crates/agent_ui/src/option_row.rs</div>
+        <div>18:44:31 &nbsp;option_row.rs changed · <b>patched in 0.9 s</b> · canvas redrawn</div>
+        <div>18:46:02 &nbsp;option_row.rs changed · <i>struct OptionRow gained a field — needs a rebuild (about 40 s)</i></div>
+        <div>18:46:44 &nbsp;<b>rebuilt</b> · 6 states redrawn</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side right">
+    <section class="sec">
+      <h3>title <small>Label</small></h3>
+      <div class="prop"><label>Text</label><div class="val bound">props.title</div></div>
+      <div class="prop"><label>Fallback</label><div class="val">"Untitled question"</div></div>
+      <div class="prop"><label>Size</label><div class="val">LabelSize::Large</div></div>
+      <div class="prop"><label>Wrap</label><div class="seg"><span class="on">Wrap</span><span>Truncate</span></div></div>
+    </section>
+    <section class="sec" style="flex:1">
+      <h3>Bind text to</h3>
+      <div class="prop"><label>Prop</label><div class="val bound">title<em>SharedString</em></div></div>
+      <div class="prop"><label>Expression</label><div class="val">props.title.clone()</div></div>
+      <p class="hint">Only expressions that type-check against QuestionCardProps are offered. Anything more is code: put it in a Rust component.</p>
+      <div class="act"><span>Unbind</span><span>New prop…</span></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="status">
+  <span><span class="dot"></span>Props and code in sync</span>
+  <span>2 Rust components live</span>
+  <span class="push">GPUI at Zed 82c2690b</span>
+</footer>
+</body></html>

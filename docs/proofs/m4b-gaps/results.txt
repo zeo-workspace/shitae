@@ -1,0 +1,12 @@
+new variant on the title, with a Background: yes
+the old variant untouched: yes
+prop subtitle declared as text: yes
+title bound to props.subtitle: yes
+every fixture gained subtitle (6): yes (6)
+the edited document still generates Rust: yes
+mark pixels before / during / after the drag: 0 / 423 / 0
+the mark shows only during the drag: yes
+release on empty canvas dropped nothing: yes
+C == A after undo x5: yes
+fixtures C == A, comment kept: yes
+app alive at the end: yes

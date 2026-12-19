@@ -1,0 +1,3 @@
+{"ts_ms":1797687258360,"event":"start","version":"0.0.0","document":"card.shitae","fixtures":"card.fixtures.ron","components":"zed_button,zed_label"}
+{"ts_ms":1797687258620,"event":"load","document":"card.shitae","warnings":"0","ms":"0"}
+{"ts_ms":1797687258623,"event":"zed_theme_ready"}

@@ -1,0 +1,8 @@
+launcher written with option_row: yes
+editor started with the component registered: yes
+first build and first draw: 15 s
+edit saved -> new tag drawn: yes, 555 ms
+hot patches: 1, full builds: 1 (1 = the first build only)
+renders after the patch still drawing the old tag: 0
+app crashes: 0
+same process before and after (565098 / 565098 ): yes

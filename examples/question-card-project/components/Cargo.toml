@@ -1,0 +1,11 @@
+[package]
+name = "question-card-components"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+# The GPUI Shitae draws with: a component's element must be the same type as the editor's.
+gpui = "=0.3.0"
+shitae-component = { path = "../../../crates/shitae-component" }

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shitae — States</title>
+<link rel="stylesheet" href="shitae.css">
+<style>
+  .gallery { position: absolute; inset: 48px 24px 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 28px; align-content: start; }
+  .cell { position: relative; }
+  .cell > h4 { font: 500 12px var(--sans); color: var(--muted); margin-bottom: 8px; display: flex; gap: 8px; }
+  .cell > h4 b { color: var(--ink); font-weight: 500; }
+  .cell .qcard { position: relative; width: 100%; font-size: 13px; }
+  .cell .qtitle { font-size: 14.5px; }
+  .cell.picked .qcard { outline: 1.5px solid var(--pencil); outline-offset: 5px; }
+  .qopt.hover { background: #31363f; }
+  .qopt.focus { box-shadow: 0 0 0 1.5px #74ade8; }
+  .done { color: #a1c181; font-size: 12.5px; display: flex; gap: 6px; align-items: center; }
+  .diff { position: absolute; right: 0; top: 0; font: 11px var(--mono); color: var(--warn); }
+  .fx { font: 12px/1.55 var(--mono); padding: 8px 12px; white-space: pre-wrap; }
+  .fx .k { color: var(--muted); } .fx .s { color: #a5c88a; } .fx .n { color: #f0a87b; }
+  .fxlist div { display: flex; justify-content: space-between; padding: 4px 6px; border-radius: 4px; font-size: 12.5px; }
+  .fxlist div.on { background: var(--pencil-soft); box-shadow: inset 2px 0 0 var(--pencil); }
+  .fxlist em { font: 11px var(--mono); color: var(--faint); font-style: normal; }
+</style></head>
+<body>
+<header class="titlebar">
+  <span class="brand"><span class="kanji">下絵</span>Shitae</span>
+  <span class="doc">designs/<b>question_card.shitae</b> in zeo-patches · agent_ui</span>
+  <nav class="modes"><span>Design</span><span class="on">States</span><span>Bindings</span></nav>
+  <div class="tb-right"><span class="pill">One Dark</span><span class="pill">Width 400</span></div>
+</header>
+
+<main class="ws" style="grid-template-columns: 280px 1fr;">
+  <aside class="side">
+    <section class="sec">
+      <h3>Fixtures <small>sample props, one per state</small></h3>
+      <div class="fxlist">
+        <div>default<em>3 options</em></div>
+        <div>hovered<em>pointer on row 2</em></div>
+        <div>keyboard focus<em>row 1</em></div>
+        <div class="on">long title<em>wraps to 3 lines</em></div>
+        <div>single option<em>1 option</em></div>
+        <div>answered<em>read-only</em></div>
+      </div>
+      <p class="hint">Add a fixture to cover a state you want to see. The gallery redraws on every edit, with no compile.</p>
+    </section>
+    <section class="sec" style="flex:1; padding: 10px 0 0;">
+      <h3 style="padding: 0 12px;">long title <small>fixtures/question_card.ron</small></h3>
+<div class="fx">(
+  <span class="k">title</span>: <span class="s">"The migration renames orders.total to orders.amount_cents and three services still read the old column. Which order should the rollout take?"</span>,
+  <span class="k">options</span>: [
+    (<span class="k">label</span>: <span class="s">"Dual-write first"</span>, <span class="k">recommended</span>: true),
+    (<span class="k">label</span>: <span class="s">"Readers first"</span>),
+  ],
+  <span class="k">selected</span>: <span class="n">0</span>,
+)</div>
+    </section>
+  </aside>
+
+  <section class="canvas">
+    <div class="canvas-bar"><span class="pill">6 states</span><span class="pill">Compare with: last commit</span><span class="grow"></span><span>Click a state to edit it in Design</span></div>
+    <div class="gallery">
+      <div class="cell"><h4><b>default</b></h4>
+        <div class="qcard"><div class="qhead"><i>?</i>Claude is asking</div>
+          <div class="qtitle">Which database should the integration tests use?</div>
+          <div class="qopts"><div class="qopt on"><span class="r"></span>Postgres in a container<small>Recommended</small></div><div class="qopt"><span class="r"></span>SQLite in memory</div><div class="qopt"><span class="r"></span>Mock the repository</div></div>
+          <div class="qfoot"><span class="btn">Skip</span><span class="btn primary">Answer</span></div></div></div>
+
+      <div class="cell"><h4><b>hovered</b></h4>
+        <div class="qcard"><div class="qhead"><i>?</i>Claude is asking</div>
+          <div class="qtitle">Which database should the integration tests use?</div>
+          <div class="qopts"><div class="qopt on"><span class="r"></span>Postgres in a container<small>Recommended</small></div><div class="qopt hover"><span class="r"></span>SQLite in memory</div><div class="qopt"><span class="r"></span>Mock the repository</div></div>
+          <div class="qfoot"><span class="btn">Skip</span><span class="btn primary">Answer</span></div></div></div>
+
+      <div class="cell"><h4><b>keyboard focus</b></h4>
+        <div class="qcard"><div class="qhead"><i>?</i>Claude is asking</div>
+          <div class="qtitle">Which database should the integration tests use?</div>
+          <div class="qopts"><div class="qopt on focus"><span class="r"></span>Postgres in a container<small>Recommended</small></div><div class="qopt"><span class="r"></span>SQLite in memory</div><div class="qopt"><span class="r"></span>Mock the repository</div></div>
+          <div class="qfoot"><span class="btn">Skip</span><span class="btn primary">Answer</span></div></div></div>
+
+      <div class="cell picked"><h4><b>long title</b></h4><span class="diff">height +38 px since last commit</span>
+        <div class="qcard"><div class="qhead"><i>?</i>Claude is asking</div>
+          <div class="qtitle">The migration renames orders.total to orders.amount_cents and three services still read the old column. Which order should the rollout take?</div>
+          <div class="qopts"><div class="qopt on"><span class="r"></span>Dual-write first<small>Recommended</small></div><div class="qopt"><span class="r"></span>Readers first</div></div>
+          <div class="qfoot"><span class="btn">Skip</span><span class="btn primary">Answer</span></div></div></div>
+
+      <div class="cell"><h4><b>single option</b></h4>
+        <div class="qcard"><div class="qhead"><i>?</i>Claude is asking</div>
+          <div class="qtitle">Run the full suite before pushing?</div>
+          <div class="qopts"><div class="qopt on"><span class="r"></span>Yes, run it locally</div></div>
+          <div class="qfoot"><span class="btn">Skip</span><span class="btn primary">Answer</span></div></div></div>
+
+      <div class="cell"><h4><b>answered</b></h4>
+        <div class="qcard" style="background:#2a2e36"><div class="qhead"><i>?</i>Claude asked</div>
+          <div class="qtitle" style="color:#a9afbc">Which database should the integration tests use?</div>
+          <div class="done">✓ Postgres in a container</div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="status">
+  <span><span class="dot"></span>6 states drawn in 41 ms</span>
+  <span>Export: 6 PNGs for the review</span>
+  <span class="push">GPUI at Zed 82c2690b</span>
+</footer>
+</body></html>

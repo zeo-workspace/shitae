@@ -1,0 +1,3 @@
+Zed's theme loaded: yes
+document loaded without warnings: yes
+app alive at the end: yes

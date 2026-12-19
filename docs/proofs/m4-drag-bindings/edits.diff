@@ -1,0 +1,101 @@
+--- A	2026-12-18 23:08:02.562573656 -0300
++++ B	2026-12-18 23:08:09.178603687 -0300
+@@ -100,12 +100,6 @@
+                         ],
+                     ),
+                     (
+-                        id: "qc-kicker",
+-                        name: "kicker",
+-                        kind: Text(Literal("Claude is asking")),
+-                        when: Some("!props.answered"),
+-                    ),
+-                    (
+                         id: "qc-kicker-done",
+                         name: "kicker answered",
+                         kind: Text(Literal("Claude asked")),
+@@ -116,7 +110,7 @@
+             (
+                 id: "qc-title",
+                 name: "title",
+-                kind: Text(Bind("props.title")),
++                kind: Text(Bind("props.options[props.selected].label")),
+                 style: [
+                     Weight(Medium),
+                 ],
+@@ -128,6 +122,13 @@
+                         ],
+                     ),
+                 ],
++                when: Some("!props.answered"),
++            ),
++            (
++                id: "qc-kicker",
++                name: "kicker",
++                kind: Text(Literal("Claude is asking")),
++                when: Some("!props.answered"),
+             ),
+             (
+                 id: "qc-options",
+@@ -267,44 +268,49 @@
+                 when: Some("!props.answered"),
+                 children: [
+                     (
+-                        id: "qc-skip",
+-                        name: "skip",
++                        id: "qc-answer-button",
++                        name: "answer",
+                         kind: Row,
+                         style: [
+                             Px(S3),
+                             Py(S0p5),
+                             Rounded(Md),
+-                            Border(W1),
+-                            BorderColor(Theme("border")),
++                            Bg(Theme("accent")),
++                            TextColor(Theme("text_on_accent")),
++                            Weight(Medium),
+                         ],
+                         children: [
+                             (
+-                                id: "qc-skip-label",
++                                id: "qc-answer-button-label",
+                                 name: "label",
+-                                kind: Text(Literal("Skip")),
++                                kind: Text(Literal("Answer")),
+                             ),
+                         ],
+                     ),
+                     (
+-                        id: "qc-answer-button",
+-                        name: "answer",
++                        id: "qc-skip",
++                        name: "skip",
+                         kind: Row,
+                         style: [
+                             Px(S3),
+                             Py(S0p5),
+                             Rounded(Md),
+-                            Bg(Theme("accent")),
+-                            TextColor(Theme("text_on_accent")),
+-                            Weight(Medium),
++                            Border(W1),
++                            BorderColor(Theme("border")),
+                         ],
+                         children: [
+                             (
+-                                id: "qc-answer-button-label",
++                                id: "qc-skip-label",
+                                 name: "label",
+-                                kind: Text(Literal("Answer")),
++                                kind: Text(Literal("Skip")),
+                             ),
+                         ],
+                     ),
++                    (
++                        id: "text-1",
++                        name: "text",
++                        kind: Text(Literal("Text")),
++                    ),
+                 ],
+             ),
+         ],

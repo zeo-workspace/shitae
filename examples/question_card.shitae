@@ -1,0 +1,182 @@
+// The question card of mockup 02, written by hand for M1 (2026-12-18). Theme tokens come
+// from shitae-render's built-in dark theme.
+(
+    shitae: 1,
+    name: "question_card",
+    props: [
+        (name: "title", ty: Text),
+        (name: "options", ty: List([
+            (name: "label", ty: Text),
+            (name: "recommended", ty: Bool),
+        ])),
+        (name: "selected", ty: Int),
+        (name: "hovered", ty: Int),
+        (name: "focused", ty: Int),
+        (name: "answered", ty: Bool),
+        (name: "on_skip", ty: Handler),
+        (name: "on_answer", ty: Handler),
+    ],
+    root: (
+        id: "qc-root",
+        name: "QuestionCard",
+        kind: Column,
+        style: [
+            W(Px(400.0)), P(S3), Gap(S2), Rounded(Lg), Border(W1),
+            BorderColor(Theme("border")), Bg(Theme("surface")), TextColor(Theme("text")),
+        ],
+        variants: [
+            (when: "props.answered", style: [Bg(Theme("surface_muted"))]),
+        ],
+        children: [
+            (
+                id: "qc-header",
+                name: "header",
+                kind: Row,
+                style: [Gap(S1p5), TextSize(Sm), TextColor(Theme("text_muted"))],
+                children: [
+                    (
+                        id: "qc-icon",
+                        name: "icon",
+                        kind: Column,
+                        style: [
+                            W(Px(14.0)), H(Px(14.0)), Rounded(Full), Border(W1),
+                            BorderColor(Theme("text_muted")), Align(Center), Justify(Center),
+                            TextSize(Xs),
+                        ],
+                        children: [
+                            (id: "qc-icon-glyph", name: "glyph", kind: Text(Literal("?"))),
+                        ],
+                    ),
+                    (
+                        id: "qc-kicker",
+                        name: "kicker",
+                        kind: Text(Literal("Claude is asking")),
+                        when: Some("!props.answered"),
+                    ),
+                    (
+                        id: "qc-kicker-done",
+                        name: "kicker answered",
+                        kind: Text(Literal("Claude asked")),
+                        when: Some("props.answered"),
+                    ),
+                ],
+            ),
+            (
+                id: "qc-title",
+                name: "title",
+                kind: Text(Bind("props.title")),
+                style: [Weight(Medium)],
+                variants: [
+                    (when: "props.answered", style: [TextColor(Theme("text_muted"))]),
+                ],
+            ),
+            (
+                id: "qc-options",
+                name: "options",
+                kind: Column,
+                style: [Gap(S1), Px(S2), Py(S1p5), Rounded(Md), Bg(Theme("panel"))],
+                when: Some("!props.answered"),
+                children: [
+                    (
+                        id: "qc-option",
+                        name: "option",
+                        kind: Row,
+                        style: [
+                            Px(S1p5), Py(S1), Gap(S2), Rounded(Sm), Justify(Between),
+                            Border(W1), BorderColor(Transparent), TextSize(Sm),
+                        ],
+                        variants: [
+                            (when: "i == props.selected", style: [Bg(Theme("element_selected"))]),
+                            (
+                                when: "i == props.hovered && i != props.selected",
+                                style: [Bg(Theme("element_hover"))],
+                            ),
+                            (when: "i == props.focused", style: [BorderColor(Theme("accent"))]),
+                        ],
+                        repeat: Some((over: "props.options", item: "o", index: Some("i"))),
+                        children: [
+                            (
+                                id: "qc-option-main",
+                                name: "main",
+                                kind: Row,
+                                style: [Gap(S2)],
+                                children: [
+                                    (
+                                        id: "qc-radio",
+                                        name: "radio",
+                                        kind: Div,
+                                        style: [
+                                            W(Px(12.0)), H(Px(12.0)), Rounded(Full), Border(W1),
+                                            BorderColor(Theme("text_placeholder")),
+                                        ],
+                                        variants: [
+                                            (
+                                                when: "i == props.selected",
+                                                style: [Bg(Theme("accent")), BorderColor(Theme("accent"))],
+                                            ),
+                                        ],
+                                    ),
+                                    (
+                                        id: "qc-option-label",
+                                        name: "label",
+                                        kind: Text(Bind("o.label")),
+                                    ),
+                                ],
+                            ),
+                            (
+                                id: "qc-recommended",
+                                name: "recommended",
+                                kind: Text(Literal("Recommended")),
+                                style: [TextSize(Xs), TextColor(Theme("text_placeholder"))],
+                                when: Some("o.recommended"),
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+            (
+                id: "qc-answer",
+                name: "answer",
+                kind: Row,
+                style: [Gap(S1p5), TextSize(Sm), TextColor(Theme("success"))],
+                when: Some("props.answered"),
+                children: [
+                    (id: "qc-answer-check", name: "check", kind: Text(Literal("✓"))),
+                    (
+                        id: "qc-answer-label",
+                        name: "chosen",
+                        kind: Text(Bind("props.options[props.selected].label")),
+                    ),
+                ],
+            ),
+            (
+                id: "qc-footer",
+                name: "footer",
+                kind: Row,
+                style: [Justify(End), Gap(S1p5), TextSize(Sm)],
+                when: Some("!props.answered"),
+                children: [
+                    (
+                        id: "qc-skip",
+                        name: "skip",
+                        kind: Row,
+                        style: [Px(S3), Py(S0p5), Rounded(Md), Border(W1), BorderColor(Theme("border"))],
+                        children: [(id: "qc-skip-label", name: "label", kind: Text(Literal("Skip")))],
+                    ),
+                    (
+                        id: "qc-answer-button",
+                        name: "answer",
+                        kind: Row,
+                        style: [
+                            Px(S3), Py(S0p5), Rounded(Md), Bg(Theme("accent")),
+                            TextColor(Theme("text_on_accent")), Weight(Medium),
+                        ],
+                        children: [
+                            (id: "qc-answer-button-label", name: "label", kind: Text(Literal("Answer"))),
+                        ],
+                    ),
+                ],
+            ),
+        ],
+    ),
+)

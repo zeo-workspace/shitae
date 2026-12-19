@@ -1,0 +1,7 @@
+first_build_and_render_s=49
+edit_to_patched_render_ms=555
+full_builds=1
+hot_patches=1
+app_pids_before=2406676 
+app_pids_after=2406676 
+same_process=yes

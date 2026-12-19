@@ -1,0 +1,19 @@
+[package]
+name = "shitae-equiv"
+description = "The equivalence harness: one fixture drawn by the interpreter and by the generated code, side by side."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gpui.workspace = true
+gpui_platform.workspace = true
+shitae-doc.workspace = true
+shitae-render.workspace = true
+shitae-kit-gpui.workspace = true
+# The M5 example's Rust component, drawn by both halves (registry vs generated call).
+question-card-components = { path = "../../examples/question-card-project/components" }
+
+[lints]
+workspace = true

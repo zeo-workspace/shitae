@@ -1,0 +1,53 @@
+// The card's four states.
+(
+    fixtures: [
+        (
+            name: "full count",
+            props: {
+                "ready": true, "note": "", "failed": false, "estimated": false,
+                "full": "12% Full", "tokens": "~32k / 256k Tokens",
+                "categories": [
+                    {"name": "Memory files", "tokens": "14k", "share": 547, "paint": 1},
+                    {"name": "Skills", "tokens": "5.6k", "share": 219, "paint": 2},
+                    {"name": "System tools", "tokens": "4.5k", "share": 176, "paint": 0},
+                    {"name": "MCP tools", "tokens": "3.1k", "share": 121, "paint": 3},
+                    {"name": "Custom agents", "tokens": "1.9k", "share": 74, "paint": 5},
+                    {"name": "System prompt", "tokens": "1.8k", "share": 70, "paint": -1},
+                    {"name": "Messages", "tokens": "900", "share": 35, "paint": 6},
+                ],
+            },
+        ),
+        (
+            name: "estimated",
+            props: {
+                "ready": true, "note": "", "failed": false, "estimated": true,
+                "full": "12% Full", "tokens": "~32k / 256k Tokens",
+                "categories": [
+                    {"name": "Memory files", "tokens": "14k", "share": 547, "paint": 1},
+                    {"name": "Skills", "tokens": "5.6k", "share": 219, "paint": 2},
+                    {"name": "System tools", "tokens": "4.5k", "share": 176, "paint": 0},
+                    {"name": "MCP tools", "tokens": "3.1k", "share": 121, "paint": 3},
+                    {"name": "Custom agents", "tokens": "1.9k", "share": 74, "paint": 5},
+                    {"name": "System prompt", "tokens": "1.8k", "share": 70, "paint": -1},
+                    {"name": "Messages", "tokens": "900", "share": 35, "paint": 6},
+                ],
+            },
+        ),
+        (
+            name: "loading",
+            props: {
+                "ready": false, "note": "Reading the context window…", "failed": false, "estimated": false,
+                "full": "", "tokens": "",
+                "categories": [],
+            },
+        ),
+        (
+            name: "failed",
+            props: {
+                "ready": false, "note": "Couldn't read the context usage: the agent timed out", "failed": true, "estimated": false,
+                "full": "", "tokens": "",
+                "categories": [],
+            },
+        ),
+    ],
+)

@@ -1,0 +1,10 @@
+A = first save, untouched: 10883 bytes
+C == A after undo x3: yes
+D == B after redo x3: yes
+lines changed A -> B: 6
+edit name: "choices", yes
+edit Gap(S1p5), yes
+edit Bg(Theme("element_hover")), yes
+all 3 comment lines kept in A: yes
+all 3 comment lines kept in B: yes
+app alive at the end: yes

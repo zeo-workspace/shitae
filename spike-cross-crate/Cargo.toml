@@ -1,0 +1,18 @@
+# M5.1 spike: does a hot patch reach a component that lives in a *second* crate of the
+# workspace? Shitae's project launcher links the project's crate as a dependency, so this
+# is the case it depends on (M0 only patched the binary crate itself).
+[workspace]
+resolver = "3"
+members = ["app", "host", "widgets"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[workspace.dependencies]
+gpui = { version = "=0.3.0", features = ["hot-reload"] }
+gpui_platform = { version = "=0.3.0", features = ["x11", "wayland"] }
+# Already in the graph through gpui's `hot-reload`; named here so the host can route a call.
+subsecond = "=0.7.10"

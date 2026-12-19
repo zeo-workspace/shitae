@@ -1,0 +1,16 @@
+[package]
+name = "shitae-launch"
+description = "shitae-launch: runs Shitae with a project's Rust components linked and hot-patched."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Reads the components' signatures exactly (attributes, paths, nested modules). Already in
+# the graph through gpui's macros; a hand scanner over Rust text would be the fragile copy.
+syn = { version = "2.0.119", default-features = false, features = ["full", "parsing", "printing"] }
+thiserror.workspace = true
+
+[lints]
+workspace = true

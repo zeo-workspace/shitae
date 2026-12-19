@@ -1,0 +1,7 @@
+{"event":"first_frame","ms":257.5}
+{"event":"frame_median","ms":9.3}
+{"event":"frame_p95","ms":11.6}
+{"event":"frames","count":200,"size":"1520x1600","unlike_the_first":167}
+{"event":"canvas_crashed","noticed":true,"status":"signal: 6 (SIGABRT) (core dumped)","editor_alive":true}
+{"event":"first_frame_after_crash","ms":259.1}
+{"event":"same_picture_after_crash","equal":true}

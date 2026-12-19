@@ -1,0 +1,15 @@
+  0.34s  INFO -----------------------------------------------------------------
+                Serving your app: shitae-spike-hot-reload! 🚀
+                • Press [33m`ctrl+c`[0m to exit the server
+                • Press [33m`r`[0m to rebuild the app
+                • Press [33m`p`[0m to toggle automatic rebuilds
+                • Press [33m`v`[0m to toggle verbose logging
+                • Press [33m`/`[0m for more commands and shortcuts
+               ----------------------------------------------------------------
+ 13.34s  INFO Build completed successfully in [33m13.05s[0m, launching app! 💫
+ 13.66s ERROR MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+ 13.66s ERROR MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+ 13.91s ERROR {"event":"render","ts_ms":1797638955350,"label":"Which database should the integration tests use?"}
+ 13.93s ERROR {"event":"render","ts_ms":1797638955369,"label":"Which database should the integration tests use?"}
+ 16.45s  INFO Hot-patching: [32msrc/sedlIBFsj[0m took [33m394ms[0m
+ 16.45s ERROR {"event":"render","ts_ms":1797638957897,"label":"Patched: which database should the tests use?"}
