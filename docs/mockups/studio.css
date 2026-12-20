@@ -1,15 +1,16 @@
 /* The studio (2026-12-19): whole screens, real proportions, 1920 x 1080. Stands alone.
-   Paper and ink; blue pencil = structure, selection, links between screens; green = data. */
+   Paper and ink; blue pencil = structure, selection, links between screens; green = data;
+   red pencil = what an agent draws, as animators correct in red over blue. */
 :root { --paper: #e8ecf1; --sheet: #fff; --ink: #20242b; --lead: #5f6774; --ash: #98a1ae; --rule: #d9dfe7; --wash: #f2f5f8;
-  --blue: #2f78c8; --blue-wash: #dcebfa; --green: #1f7a5c; --green-wash: #dcf1e8; }
+  --blue: #2f78c8; --blue-wash: #dcebfa; --green: #1f7a5c; --green-wash: #dcf1e8; --red: #b8521f; --red-wash: #fbe9df; }
 *, ::before, ::after { box-sizing: border-box; } * { margin: 0; padding: 0; }
 body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); color: var(--ink); font: 13px/18px "IBM Plex Sans", system-ui, sans-serif; }
-svg.i { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .bar { height: 44px; background: var(--sheet); border-bottom: 1px solid var(--rule); display: flex; align-items: center; padding: 0 12px; gap: 14px; }
 .bar .mark { color: var(--blue); font-size: 16px; } .bar b { font-weight: 600; } .bar .gap { flex: 1; } .bar .saved { color: var(--lead); }
 .sw { display: flex; background: var(--wash); border-radius: 8px; padding: 2px; } .sw span { padding: 4px 14px; border-radius: 6px; color: var(--lead); } .sw .on { background: var(--sheet); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--rule); }
 .act { padding: 5px 12px; border-radius: 7px; border: 1px solid var(--rule); display: flex; gap: 6px; align-items: center; } .act.go { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 500; }
-.work { position: relative; height: 1036px; display: grid; } .work.s { grid-template-columns: 216px 1fr; } .work.a { grid-template-columns: 240px 1fr 296px; }
+.work { position: relative; height: 1036px; display: grid; } .work.s { grid-template-columns: 264px 1fr; } .work.a { grid-template-columns: 240px 1fr 296px; }
 .side { background: var(--sheet); border-right: 1px solid var(--rule); padding: 14px 12px; overflow: hidden; } .side.r { border: 0; border-left: 1px solid var(--rule); padding: 0; }
 .side h2 { font-size: 13px; font-weight: 600; margin: 18px 4px 8px; } .side h2:first-child { margin-top: 0; }
 .blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .blk { text-align: center; font-size: 12px; color: var(--lead); line-height: 16px; }
@@ -52,3 +53,19 @@ svg.i { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-widt
 .say { margin: 0 40px 24px; border: 1px solid #c9c9ca; border-radius: 8px; padding: 12px 14px; height: 76px; color: #8b8d94; background: #fff; }
 .win { background: #fafafa; border: 1px solid #c9c9ca; border-radius: 8px; color: #383a41; font: 14px/20px "IBM Plex Sans"; padding: 18px 22px; } .win h5 { font-size: 17px; line-height: 24px; margin-bottom: 14px; } .win .ln { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid #e4e4e5; } .win .ln small { display: block; color: #7f8188; } .tg { width: 32px; height: 18px; border-radius: 9px; background: #c9c9ca; position: relative; } .tg::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 7px; background: #fff; top: 2px; left: 2px; } .tg.on { background: #5c78e2; } .tg.on::after { left: 16px; }
 .f { border: 1px solid #c9c9ca; border-radius: 6px; background: #fff; padding: 7px 10px; margin: 5px 0 14px; }
+/* pieces as icons, the same icon in the palette, the layers and an agent's steps */
+.find { height: 32px; border: 1px solid var(--rule); border-radius: 8px; display: flex; align-items: center; gap: 8px; padding: 0 9px; color: var(--ash); margin-bottom: 14px; }
+.side h2 { margin: 14px 4px 6px; } .blocks { grid-template-columns: repeat(3, 1fr); gap: 6px; } .blk i, .blk svg { height: 50px; } .blk i { margin-bottom: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } .tiles div { display: grid; justify-items: center; gap: 4px; padding: 8px 0 5px; border-radius: 8px; background: var(--wash); font-size: 11.5px; line-height: 15px; color: var(--lead); white-space: nowrap; } .tiles svg { width: 20px; height: 20px; stroke-width: 1.6; color: var(--blue); }
+.quick h3, .r h3, .quick label, .row > label, .grp h4 span, .chips span, .tabs span { display: flex; align-items: center; gap: 7px; } .quick h3 svg, .r h3 svg { color: var(--blue); } .quick label svg, .row > label svg { width: 15px; height: 15px; color: var(--ash); }
+.grp h4 svg { color: var(--lead); } .row { grid-template-columns: 108px 1fr; } .row > label.dot { color: var(--blue); } .row > label.dot::before { display: none; } .row > label.dot svg { color: var(--blue); } .chips svg { width: 14px; height: 14px; } .r .hd p { margin-left: 23px; }
+.grp .add { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; } .grp .add svg { width: 14px; height: 14px; }
+.pick { display: flex; background: var(--wash); border-radius: 8px; padding: 2px; margin-bottom: 14px; } .pick span { flex: 1; display: flex; gap: 7px; align-items: center; justify-content: center; padding: 5px 0; border-radius: 6px; color: var(--lead); } .pick .on { background: var(--sheet); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--rule); }
+.near { position: absolute; display: flex; left: 468px; top: 350px; background: var(--ink); color: #fff; border-radius: 8px; padding: 3px; } .near svg { width: 28px; height: 26px; padding: 5px 6px; }
+.plug { display: flex; gap: 6px; align-items: center; color: var(--red); }
+.guide.agent::before, .guide.agent::after { border-color: var(--red); } .guide.agent s { border-color: var(--red); } .b.ghost { border: 1px dashed #d9a68c; color: #d9a68c; }
+.who { position: absolute; background: var(--red); color: #fff; font-size: 12px; line-height: 16px; padding: 2px 8px; border-radius: 5px; }
+.quick h3.red, .quick h3.red svg { color: var(--red); } .ask { margin: 8px 0 12px; } .steps div { display: flex; align-items: center; gap: 9px; height: 32px; color: var(--lead); } .steps b { color: var(--ink); font-weight: 500; } .steps span { flex: 1; } .steps div > svg:first-child { color: var(--red); } .steps div > svg:last-child:not(:first-child) { width: 14px; color: var(--ash); }
+.steps .now { background: var(--red-wash); margin: 0 -8px; padding: 0 8px; border-radius: 7px; } .steps .next { opacity: .45; } .quick .two { margin-top: 12px; } .quick .act { justify-content: center; }
+.row .inp span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .row .inp em { white-space: nowrap; }
+.row .inp { min-width: 0; }

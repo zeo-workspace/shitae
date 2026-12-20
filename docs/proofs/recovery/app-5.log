@@ -1,0 +1,7 @@
+{"ts_ms":1797737404395,"event":"start","version":"0.0.2","components":""}
+{"ts_ms":1797737404431,"event":"open","document":"<work>/elsewhere/question_card.shitae","fixtures":"<work>/elsewhere/question_card.fixtures.ron"}
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+{"ts_ms":1797737404635,"event":"load","document":"<work>/elsewhere/question_card.shitae","warnings":"0","ms":"1"}
+{"ts_ms":1797737404637,"event":"recovery_found","moved_from":"<work>/question_card.shitae"}
+{"ts_ms":1797737406203,"event":"recovery_restored"}

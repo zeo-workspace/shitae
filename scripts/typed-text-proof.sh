@@ -89,10 +89,12 @@ for image in outline outline-scrolled; do
 		check "${image}: outline at y ${edge}" test "${on}" = 1
 	done
 done
-x mousemove 1250 600 click --repeat 30 5 # the inspector, to its end
-x mousemove 1224 538 click 1             # Margin ›
-x mousemove 1309 776 click 1             # Max height ›
-x mousemove 1218 809 click 1             # Scroll: Horizontal too
+# The inspector to its end, then up to the Margin and Limits sections.
+x mousemove 1250 600 click --repeat 40 --delay 15 5
+x click --repeat 5 --delay 30 4
+x mousemove 1224 478 click 1 # Margin ›
+x mousemove 1309 716 click 1 # Max height ›
+x mousemove 1218 749 click 1 # Scroll: Horizontal too
 shot limits
 x key ctrl+s
 kill "${app}"

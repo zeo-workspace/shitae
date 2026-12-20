@@ -29,5 +29,7 @@
 {"event":"drawn","fixture":"fits","problems":"0","adapter":"true"}
 {"event":"drawn","fixture":"scrolls","problems":"0","adapter":"true"}
 {"event":"drawn","fixture":"compact","problems":"0","adapter":"true"}
+{"event":"drawn","fixture":"short","problems":"0","adapter":"true"}
+{"event":"drawn","fixture":"long","problems":"0","adapter":"true"}
 {"event":"drawn","fixture":"scrolls","problems":"0","adapter":"true"}
 {"event":"drawn","fixture":"compact","problems":"0","adapter":"true"}

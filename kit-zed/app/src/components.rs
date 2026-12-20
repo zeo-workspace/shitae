@@ -7,7 +7,7 @@
 
 use std::str::FromStr;
 
-use gpui::{AnyElement, ElementId, IntoElement, SharedString};
+use gpui::{AnyElement, App, ElementId, IntoElement, RenderOnce, SharedString, Window};
 use shitae::{ComponentRegistry, PropType, Value, take_argument};
 use ui::{
     Button, ButtonCommon, ButtonStyle, Color, Disableable, Icon, IconButton, IconName, IconSize,
@@ -19,7 +19,13 @@ pub fn register(registry: &mut ComponentRegistry) {
     registry.register(
         "label",
         label,
-        &[("text", Text), ("size", Text), ("color", Text)],
+        &[
+            ("text", Text),
+            ("size", Text),
+            ("color", Text),
+            ("mono", Bool),
+            ("truncate", Bool),
+        ],
     );
     registry.register(
         "icon",
@@ -139,8 +145,18 @@ fn named<T: Default>(
     }
 }
 
-fn disabled(arguments: &mut Value) -> Result<bool, String> {
-    Ok(is_set(arguments, "disabled") && take_argument::<bool>(arguments, "disabled")?)
+fn flag(arguments: &mut Value, name: &str) -> Result<bool, String> {
+    Ok(is_set(arguments, name) && take_argument::<bool>(arguments, name)?)
+}
+
+/// A control that reads the app's settings when it is drawn; a component is built without them.
+#[derive(IntoElement)]
+struct WithApp<F: FnOnce(&App) -> AnyElement + 'static>(F);
+
+impl<F: FnOnce(&App) -> AnyElement + 'static> RenderOnce for WithApp<F> {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
+        (self.0)(cx)
+    }
 }
 
 fn tooltip<T: ButtonCommon>(control: T, arguments: &mut Value) -> Result<T, String> {
@@ -155,10 +171,17 @@ fn element_id(arguments: &mut Value) -> Result<ElementId, String> {
 }
 
 fn label(mut arguments: Value) -> Result<AnyElement, String> {
-    Ok(Label::new(text(&mut arguments, "text")?)
+    let mut label = Label::new(text(&mut arguments, "text")?)
         .size(named(&mut arguments, "size", label_size)?)
-        .color(named(&mut arguments, "color", color)?)
-        .into_any_element())
+        .color(named(&mut arguments, "color", color)?);
+    let mono = flag(&mut arguments, "mono")?;
+    if flag(&mut arguments, "truncate")? {
+        label = label.truncate();
+    }
+    if !mono {
+        return Ok(label.into_any_element());
+    }
+    Ok(WithApp(move |cx: &App| label.buffer_font(cx).into_any_element()).into_any_element())
 }
 
 fn icon(mut arguments: Value) -> Result<AnyElement, String> {
@@ -173,7 +196,7 @@ fn button(mut arguments: Value) -> Result<AnyElement, String> {
     let mut button = Button::new(id, text(&mut arguments, "label")?)
         .label_size(named(&mut arguments, "size", label_size)?)
         .style(named(&mut arguments, "style", button_style)?)
-        .disabled(disabled(&mut arguments)?);
+        .disabled(flag(&mut arguments, "disabled")?);
     // Without a color, the style picks one.
     if is_set(&arguments, "color") {
         button = button.color(color(&text(&mut arguments, "color")?)?);
@@ -186,7 +209,7 @@ fn icon_button(mut arguments: Value) -> Result<AnyElement, String> {
     let mut button = IconButton::new(id, icon_name(&text(&mut arguments, "icon")?)?)
         .icon_size(named(&mut arguments, "size", icon_size)?)
         .icon_color(named(&mut arguments, "color", color)?)
-        .disabled(disabled(&mut arguments)?);
+        .disabled(flag(&mut arguments, "disabled")?);
     if is_set(&arguments, "aria_label") {
         button = button.aria_label(text(&mut arguments, "aria_label")?);
     }

@@ -1,0 +1,28 @@
+// Names that fit, and names that do not.
+(
+    fixtures: [
+        (
+            name: "short",
+            props: {
+                "threads": [
+                    {"title": "Fix the login", "branch": "main", "current": true, "done": false, "unread": 0},
+                    {"title": "Release notes", "branch": "docs", "current": false, "done": true, "unread": 0},
+                ],
+                "tags": [{"label": "rust"}, {"label": "ui"}],
+                "note": "Two threads",
+            },
+        ),
+        (
+            name: "long",
+            props: {
+                "threads": [
+                    {"title": "Choose the database the integration tests should use", "branch": "feature/orders-integration", "current": false, "done": false, "unread": 12},
+                    {"title": "Why is the build of the remote server so slow on this machine?", "branch": "perf/remote", "current": true, "done": false, "unread": 1},
+                    {"title": "Port the old panel to the new controls, one card at a time", "branch": "main", "current": false, "done": true, "unread": 0},
+                ],
+                "tags": [{"label": "integration"}, {"label": "database"}, {"label": "performance"}, {"label": "remote server"}, {"label": "panels"}],
+                "note": "A note long enough to need a second line, which is centered under the first one",
+            },
+        ),
+    ],
+)

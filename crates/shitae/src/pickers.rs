@@ -12,28 +12,54 @@ pub fn find<T>(node: &Node, pick: impl Fn(&StyleOp) -> Option<T>) -> Option<T> {
     node.style.iter().find_map(pick)
 }
 
-/// Builds the style commands for one node: its base style, or one variant's.
+/// Which of a node's styles the inspector edits.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum StyleTarget {
+    #[default]
+    Base,
+    Variant(usize),
+    /// What changes while the pointer is over the node.
+    Hover,
+}
+
+/// Builds the style commands for one node, on one of its styles.
 pub struct Ops {
     pub node: String,
-    pub variant: Option<usize>,
+    pub target: StyleTarget,
 }
 
 impl Ops {
     pub fn set(&self, op: StyleOp) -> Option<EditCommand> {
         let node = self.node.clone();
-        Some(match self.variant {
-            Some(index) => EditCommand::SetVariantStyle { node, index, op },
-            None => EditCommand::SetStyle { node, op },
+        Some(match self.target {
+            StyleTarget::Variant(index) => EditCommand::SetVariantStyle { node, index, op },
+            StyleTarget::Hover => EditCommand::SetHoverStyle { node, op },
+            StyleTarget::Base => EditCommand::SetStyle { node, op },
         })
     }
 
     pub fn clear(&self, like: StyleOp) -> Option<EditCommand> {
         let node = self.node.clone();
-        Some(match self.variant {
-            Some(index) => EditCommand::ClearVariantStyle { node, index, like },
-            None => EditCommand::ClearStyle { node, like },
+        Some(match self.target {
+            StyleTarget::Variant(index) => EditCommand::ClearVariantStyle { node, index, like },
+            StyleTarget::Hover => EditCommand::ClearHoverStyle { node, like },
+            StyleTarget::Base => EditCommand::ClearStyle { node, like },
         })
     }
+}
+
+/// A button for an op that is either there or not.
+pub fn op_toggle(
+    id: &'static str,
+    label: &'static str,
+    node: &Node,
+    op: StyleOp,
+    ops: &Ops,
+    cx: &mut Context<Editor>,
+) -> AnyElement {
+    let on = node.style.contains(&op);
+    let command = if on { ops.clear(op) } else { ops.set(op) };
+    command_button(id, label, on, command, cx).into_any_element()
 }
 
 /// A stepper over an ordered scale; `None` means the op is absent.
@@ -60,6 +86,31 @@ pub fn scale_stepper<T: Copy + PartialEq>(
         previous.and_then(|value| ops.set(make(*value))),
         next.and_then(|value| ops.set(make(*value))),
         current.and_then(|value| ops.clear(make(value))),
+        cx,
+    )
+}
+
+/// Walks the numbers the view's data offers at a node, for a style that reads one.
+pub fn number_picker(
+    id: &str,
+    numbers: &[String],
+    current: Option<&str>,
+    make: fn(String) -> StyleOp,
+    ops: &Ops,
+    cx: &mut Context<Editor>,
+) -> Vec<AnyElement> {
+    let pick = |index: usize| {
+        numbers
+            .get(index)
+            .and_then(|source| ops.set(make(source.clone())))
+    };
+    let position = current.and_then(|source| numbers.iter().position(|item| item == source));
+    stepper(
+        id,
+        current.unwrap_or("—").to_owned(),
+        position.and_then(|at| at.checked_sub(1)).and_then(pick),
+        pick(position.map_or(0, |at| at + 1)),
+        current.and_then(|source| ops.clear(make(source.to_owned()))),
         cx,
     )
 }

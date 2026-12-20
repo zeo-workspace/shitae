@@ -7,12 +7,13 @@ use std::time::SystemTime;
 
 use gpui::{AnyElement, Context, IntoElement, ParentElement, SharedString, Styled, div, rgb};
 use shitae_doc::recovery::{
-    RecoveryRecord, read_recovery, recovery_path, remove_recovery, write_recovery,
+    RecoveryRecord, find_moved, read_recovery, recovery_path, remove_recovery, write_recovery,
 };
 use shitae_doc::{Document, FixtureSet};
 
 use crate::editor::Editor;
 use crate::log::log_event;
+use crate::pickers::StyleTarget;
 use crate::widgets::{EditorHandler, LINE, PENCIL_SOFT, button};
 
 /// Edits a previous run left unsaved, waiting for the designer's answer.
@@ -22,10 +23,13 @@ pub struct RecoveredEdits {
     written: SystemTime,
     /// The files changed after these edits were made on them.
     outdated: bool,
+    /// Kept under the path the document had before it moved: removed with the answer.
+    moved_from: Option<PathBuf>,
 }
 
 /// Where one document's unsaved edits go.
 pub struct RecoveryFile {
+    state_dir: PathBuf,
     file: PathBuf,
     /// Absolute, so the same document is found from any working directory.
     document: PathBuf,
@@ -37,6 +41,7 @@ impl RecoveryFile {
         let document =
             std::fs::canonicalize(document).or_else(|_| std::path::absolute(document))?;
         Ok(RecoveryFile {
+            state_dir: state_dir.to_owned(),
             file: recovery_path(state_dir, &document),
             document,
         })
@@ -80,6 +85,10 @@ impl Editor {
                     .map(|record| parse(&record).map(|parsed| (record, parsed)))
                     .transpose()
             });
+        if matches!(found, Ok(None)) {
+            self.find_moved_here();
+            return;
+        }
         match found {
             Ok(None) => {}
             Ok(Some((record, (document, fixtures)))) => {
@@ -89,6 +98,7 @@ impl Editor {
                 }
                 log_event("recovery_found", &[]);
                 self.recovered = Some(RecoveredEdits {
+                    moved_from: None,
                     document,
                     fixtures,
                     written: record.written,
@@ -110,6 +120,51 @@ impl Editor {
                     aside.display()
                 ));
             }
+        }
+    }
+
+    /// Edits kept while the document was somewhere else. Offered like any other; only an answer
+    /// removes them, so a wrong guess costs a click and loses nothing.
+    fn find_moved_here(&mut self) {
+        let Some(recovery) = &self.recovery else {
+            return;
+        };
+        let found = find_moved(&recovery.state_dir, &recovery.document, self.stamps)
+            .map_err(|error| error.to_string())
+            .and_then(|found| {
+                found
+                    .map(|(file, record)| parse(&record).map(|parsed| (file, record, parsed)))
+                    .transpose()
+            });
+        match found {
+            Ok(None) => {}
+            Ok(Some((file, record, (document, fixtures)))) => {
+                if self.document.as_ref() == Some(&document) && self.fixtures == fixtures {
+                    self.forget_moved(Some(file));
+                    return;
+                }
+                log_event(
+                    "recovery_found",
+                    &[("moved_from", record.path.display().to_string())],
+                );
+                self.recovered = Some(RecoveredEdits {
+                    document,
+                    fixtures,
+                    written: record.written,
+                    outdated: record.conflict || self.load_error.is_some(),
+                    moved_from: Some(file),
+                });
+            }
+            Err(error) => log_event("recovery_search_failed", &[("error", error)]),
+        }
+    }
+
+    /// Removes the copy kept under the old path.
+    fn forget_moved(&self, file: Option<PathBuf>) {
+        if let Some(file) = file
+            && let Err(error) = remove_recovery(&file)
+        {
+            log_event("recovery_remove_failed", &[("error", error.to_string())]);
         }
     }
 
@@ -171,6 +226,10 @@ impl Editor {
         self.dirty = true;
         self.conflict = recovered.outdated;
         self.keep_unsaved();
+        // Only once the new copy is there: until then the old one is the only one.
+        if self.recovery.as_ref().is_some_and(|new| new.file.is_file()) {
+            self.forget_moved(recovered.moved_from);
+        }
         self.refresh_warnings();
         log_event("recovery_restored", &[]);
         cx.notify();
@@ -178,12 +237,13 @@ impl Editor {
 
     fn select_root_of(&mut self, document: &Document) {
         self.selected = Some(document.root.id.clone());
-        self.style_target = None;
+        self.style_target = StyleTarget::Base;
         self.editing = None;
     }
 
     fn discard_recovered(&mut self, cx: &mut Context<Self>) {
-        self.recovered = None;
+        let moved = self.recovered.take().and_then(|edits| edits.moved_from);
+        self.forget_moved(moved);
         self.forget_recovery();
         log_event("recovery_discarded", &[]);
         cx.notify();

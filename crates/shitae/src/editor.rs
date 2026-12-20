@@ -13,6 +13,7 @@ use shitae_doc::{
 use shitae_render::{ComponentRegistry, DragPayload, ScrollPositions, ShitaeTheme};
 
 use crate::log::log_event;
+use crate::pickers::StyleTarget;
 use crate::placement::{DropAt, drop_command};
 use crate::recovery::{RecoveredEdits, RecoveryFile};
 
@@ -72,8 +73,8 @@ pub struct Editor {
     pub drop_hover: Option<(String, f32, (f32, f32))>,
     /// Where the scrolling nodes of the canvas are scrolled to.
     pub canvas_scroll: ScrollPositions,
-    /// Which style the inspector edits: the base (`None`) or one variant of the selection.
-    pub style_target: Option<usize>,
+    /// Which style of the selection the inspector edits.
+    pub style_target: StyleTarget,
     /// The text field being typed into, if any; keys go there instead of to shortcuts.
     pub editing: Option<TextEdit>,
     pub fixture_index: usize,
@@ -141,7 +142,7 @@ impl Editor {
             conflict: false,
             selected: None,
             editing: None,
-            style_target: None,
+            style_target: StyleTarget::Base,
             drop_hover: None,
             canvas_scroll: ScrollPositions::default(),
             fixture_index: 0,
@@ -308,16 +309,19 @@ impl Editor {
     pub fn select(&mut self, id: Option<String>, cx: &mut Context<Self>) {
         self.editing = None;
         if id != self.selected {
-            self.style_target = None;
+            self.style_target = StyleTarget::Base;
         }
         self.selected = id;
         cx.notify();
     }
 
-    /// The variant the inspector edits on `node`, if it still exists (an undo can remove it).
-    pub fn style_target_of(&self, node: &shitae_doc::Node) -> Option<usize> {
-        self.style_target
-            .filter(|index| *index < node.variants.len())
+    /// The style the inspector edits on `node`; the base if its variant is gone (an undo can
+    /// remove it).
+    pub fn style_target_of(&self, node: &shitae_doc::Node) -> StyleTarget {
+        match self.style_target {
+            StyleTarget::Variant(index) if index >= node.variants.len() => StyleTarget::Base,
+            target => target,
+        }
     }
 
     pub fn begin_text_edit(

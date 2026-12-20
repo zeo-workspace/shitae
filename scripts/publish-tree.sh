@@ -14,7 +14,8 @@ clone="${1:?usage: publish-tree.sh <clone>}"
 	exit 2
 }
 git -C "${clone}" rm -rq --ignore-unmatch .
-# ARCHIVED/ is research kept in the hub; packaging/ is the overlay's draft.
-git archive HEAD . ':(exclude)ARCHIVED' ':(exclude)packaging' | tar -x -C "${clone}"
+# ARCHIVED/ is research kept in the hub; packaging/ is the overlay's draft; planning/ is the
+# operator's own assessment and plans.
+git archive HEAD . ':(exclude)ARCHIVED' ':(exclude)packaging' ':(exclude)planning' | tar -x -C "${clone}"
 git -C "${clone}" add -A
 git -C "${clone}" status --short | tail -n 5

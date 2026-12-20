@@ -41,6 +41,10 @@ target/debug/shitae-gen examples/message_list.shitae --check \
 	--out crates/shitae-equiv/src/generated/message_list.rs \
 	--fixtures-out crates/shitae-equiv/src/generated/message_list_fixtures.rs \
 	--view-module super::message_list
+target/debug/shitae-gen examples/thread_list.shitae --check \
+	--out crates/shitae-equiv/src/generated/thread_list.rs \
+	--fixtures-out crates/shitae-equiv/src/generated/thread_list_fixtures.rs \
+	--view-module super::thread_list
 
 work="$(mktemp -d)"
 pids=()
@@ -149,6 +153,14 @@ document="examples/message_list.shitae"
 fixtures="examples/message_list.fixtures.ron"
 names=("fits" "scrolls" "compact")
 suite "messages-" "messages " --messages
+
+document="examples/thread_list.shitae"
+fixtures="examples/thread_list.fixtures.ron"
+names=("short" "long")
+suite "threads-" "threads " --threads
+
+document="examples/message_list.shitae"
+fixtures="examples/message_list.fixtures.ron"
 wheel="yes"
 names=("scrolls" "compact")
 suite "messages-wheel-" "messages after the wheel " --messages

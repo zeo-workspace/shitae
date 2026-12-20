@@ -8,6 +8,7 @@
 mod app_view;
 mod bindings;
 mod design;
+mod details;
 mod editor;
 mod gallery;
 mod inspector;
@@ -39,13 +40,13 @@ pub use shitae_doc::{PropType, Value};
 pub use shitae_render::{ComponentFn, ComponentRegistry, ShitaeTheme, take_argument};
 
 use crate::editor::{Editor, Open, Redo, Save, Undo};
-pub use crate::log::log_event;
+pub use crate::log::{json_line, log_event};
 use crate::recent::{remember_recent, state_dir};
 use crate::recovery::RecoveryFile;
 use crate::start::open_start;
 
 /// The examples file of a document: `view.shitae` has `view.fixtures.ron` beside it.
-fn fixtures_beside(document: &Path) -> Result<PathBuf, String> {
+pub fn fixtures_beside(document: &Path) -> Result<PathBuf, String> {
     let stem = document
         .file_name()
         .and_then(|name| name.to_str())

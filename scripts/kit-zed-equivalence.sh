@@ -28,6 +28,8 @@ hover_y=120
 cargo build -q -p shitae-gen
 target/debug/shitae-gen "${document}" --kit zed --check --out "${generated}/context_usage.rs" \
 	--fixtures-out "${generated}/context_usage_fixtures.rs" --view-module super::context_usage
+target/debug/shitae-gen kit-zed/examples/thread_row.shitae --kit zed --check --out "${generated}/thread_row.rs" \
+	--fixtures-out "${generated}/thread_row_fixtures.rs" --view-module super::thread_row
 [[ -x "${binary}" && "${binary}" -nt "${generated}/context_usage.rs" ]] || {
 	echo "the harness is missing or older than the generated code: run kit-zed/build.sh" >&2
 	exit 2
@@ -70,7 +72,7 @@ same() {
 	if [[ "${canvas}" != 0 || "${code}" != 0 ]]; then verdict="DIFFERENT"; fi
 	if ((colors < 20)); then verdict="BLANK"; fi
 	[[ "${verdict}" == equal ]] || failed=1
-	say "$1: canvas ${canvas}, generated code ${code} pixels from Zeo's card, ${colors} colors -> ${verdict}"
+	say "$1: canvas ${canvas}, generated code ${code} pixels from the first cell, ${colors} colors -> ${verdict}"
 }
 # control <label> <a.png> <b.png> — the comparison must be able to fail.
 control() {
@@ -84,7 +86,9 @@ control() {
 	fi
 }
 
-for name in "${names[@]}"; do
+# draw_state <example> — one example of "${document}", three times over, compared.
+draw_state() {
+	local name="$1" app waited cell
 	stem="${name// /-}"
 	log="${work}/run.log"
 	# Before the window exists: Xvfb starts the pointer in the middle, on the canvas's card.
@@ -132,6 +136,13 @@ for name in "${names[@]}"; do
 	fi
 	kill "${app}"
 	wait "${app}" 2>/dev/null || true
-done
+}
+for name in "${names[@]}"; do draw_state "${name}"; done
 control "full count or estimated" "${work}/full-count-0.png" "${work}/estimated-0.png"
+# Zed's label where space runs out. Nothing here was written by hand: both outer cells are the
+# generated code.
+document="kit-zed/examples/thread_row.shitae"
+fixtures="kit-zed/examples/thread_row.fixtures.ron"
+for name in "fits" "cut" "done"; do draw_state "${name}"; done
+control "short or long names" "${work}/fits-0.png" "${work}/cut-0.png"
 exit "${failed}"

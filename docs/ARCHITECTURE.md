@@ -67,6 +67,7 @@ byte-stably with a fixed field order). Each node:
   not pixels, so generated code reads like code a person writes. Two ops read data, for drawing
   that is a chart more than a layout: `W(Share(expr))`, a width in ten-thousandths of the
   parent's, and `Bg(Palette(expr))`, the theme's nth accent color.
+  `Mono` is the one op each side resolves by itself: the theme's monospaced font.
 - `hover` — style ops that apply under the pointer. The node gets an element id, because GPUI
   keeps hover state by id; the root cannot have one, since its caller owns it.
 - `bind` — property ← expression, e.g. `text ← props.title`.

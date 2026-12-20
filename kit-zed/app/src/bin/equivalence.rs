@@ -12,7 +12,9 @@ use gpui::{
 };
 use shitae::{ComponentRegistry, ShitaeTheme, Value, log_event};
 use shitae_doc::{Document, FixtureSet};
-use shitae_kit_zed::generated::{context_usage, context_usage_fixtures};
+use shitae_kit_zed::generated::{
+    context_usage, context_usage_fixtures, thread_row, thread_row_fixtures,
+};
 use shitae_kit_zed::{components, original_context_usage, set_up};
 use shitae_render::{DesignHooks, render_document_with};
 
@@ -46,32 +48,40 @@ impl Render for Cells {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let canvas =
             render_document_with(&self.document, self.props.clone(), &self.theme, &self.hooks);
-        let props = context_usage_fixtures::props_from_value(&self.props);
+        // Left: the hand-written card where there is one, or a second drawing of the generated
+        // view. Right: the generated view.
+        let drawn = match self.document.name.as_str() {
+            "thread_row" => thread_row_fixtures::props_from_value(&self.props).map(|props| {
+                (
+                    thread_row::thread_row(&props, cx).into_any_element(),
+                    thread_row::thread_row(&props, cx).into_any_element(),
+                )
+            }),
+            _ => context_usage_fixtures::props_from_value(&self.props).map(|props| {
+                (
+                    original_context_usage::context_usage(&props, cx).into_any_element(),
+                    context_usage::context_usage(&props, cx).into_any_element(),
+                )
+            }),
+        };
         if !self.logged {
             self.logged = true;
             log_event(
                 "drawn",
                 &[
                     ("problems", canvas.problems.join("; ")),
-                    ("props", props.is_some().to_string()),
+                    ("props", drawn.is_some().to_string()),
                 ],
             );
         }
+        let (left, right) = drawn.unzip();
         div()
             .size_full()
             .relative()
             .bg(rgb(0x101214))
-            .children(
-                props
-                    .as_ref()
-                    .map(|props| cell(0, original_context_usage::context_usage(props, cx))),
-            )
+            .children(left.map(|view| cell(0, view)))
             .child(cell(1, canvas.element))
-            .children(
-                props
-                    .as_ref()
-                    .map(|props| cell(2, context_usage::context_usage(props, cx))),
-            )
+            .children(right.map(|view| cell(2, view)))
     }
 }
 

@@ -10,6 +10,7 @@ members = ["app"]
 [patch.crates-io]
 gpui = { path = "@ZED@/gpui/crates/gpui" }
 gpui_platform = { path = "@ZED@/gpui/crates/gpui_platform" }
+gpui_renderer_wgpu = { path = "@ZED@/gpui/crates/gpui_renderer_wgpu" }
 @ZED_PATCHES@
 
 [profile.dev]

@@ -65,6 +65,15 @@ pub enum EditCommand {
         index: usize,
         like: StyleOp,
     },
+    /// `SetStyle` on the style the node has under the pointer.
+    SetHoverStyle {
+        node: String,
+        op: StyleOp,
+    },
+    ClearHoverStyle {
+        node: String,
+        like: StyleOp,
+    },
     /// A new prop in the schema; refused when the name is taken.
     AddProp {
         prop: PropDecl,
@@ -181,6 +190,12 @@ pub fn apply_command(document: &Document, command: &EditCommand) -> Result<Docum
         }
         EditCommand::ClearVariantStyle { node, index, like } => {
             clear_op(&mut variant_mut(&mut next, node, *index)?.style, like);
+        }
+        EditCommand::SetHoverStyle { node, op } => {
+            set_op(&mut node_mut(&mut next, node)?.hover, op);
+        }
+        EditCommand::ClearHoverStyle { node, like } => {
+            clear_op(&mut node_mut(&mut next, node)?.hover, like);
         }
         EditCommand::AddProp { prop } => {
             if next.props.iter().any(|existing| existing.name == prop.name) {

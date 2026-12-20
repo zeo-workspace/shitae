@@ -1,0 +1,7 @@
+(
+    fixtures: [
+        (name: "fits", props: {"title": "Fix the login", "branch": "main", "unread": 0, "done": false}),
+        (name: "cut", props: {"title": "Choose the database the integration tests of the orders service should use", "branch": "feature/orders-integration", "unread": 12, "done": false}),
+        (name: "done", props: {"title": "Port the old panel", "branch": "panels", "unread": 0, "done": true}),
+    ],
+)

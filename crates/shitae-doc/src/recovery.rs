@@ -84,6 +84,49 @@ pub fn read_recovery(
     Ok(Some(record))
 }
 
+/// The edits kept for a copy of `document` that has since moved here: same file name, same
+/// modification times (a move keeps them), and no document at the path they were made on.
+/// Returns the file that holds them. Anything unreadable is passed over: it belongs to a
+/// document nobody asked about.
+pub fn find_moved(
+    state_dir: &Path,
+    document: &Path,
+    stamps: FileStamps,
+) -> Result<Option<(PathBuf, RecoveryRecord)>, RecoveryError> {
+    // Without a time there is nothing to tell this document from another of the same name.
+    if stamps.0.is_none() {
+        return Ok(None);
+    }
+    let directory = state_dir.join("shitae/recovery");
+    let entries = match std::fs::read_dir(&directory) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(RecoveryError::Io(directory, error)),
+    };
+    let mut newest: Option<(PathBuf, RecoveryRecord)> = None;
+    for file in entries.filter_map(|entry| entry.ok().map(|entry| entry.path())) {
+        if file.extension().is_none_or(|extension| extension != "ron") {
+            continue;
+        }
+        let Some(record) = std::fs::read_to_string(&file)
+            .ok()
+            .and_then(|text| ron::from_str::<RecoveryRecord>(&text).ok())
+        else {
+            continue;
+        };
+        let moved_here = record.path.file_name() == document.file_name()
+            && record.stamps == stamps
+            && matches!(record.path.try_exists(), Ok(false));
+        let newer = newest
+            .as_ref()
+            .is_none_or(|(_, best)| record.written > best.written);
+        if moved_here && newer {
+            newest = Some((file, record));
+        }
+    }
+    Ok(newest)
+}
+
 pub fn remove_recovery(file: &Path) -> Result<(), RecoveryError> {
     match std::fs::remove_file(file) {
         Err(error) if error.kind() != ErrorKind::NotFound => {

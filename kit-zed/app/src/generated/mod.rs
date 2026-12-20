@@ -5,3 +5,7 @@
 pub mod context_usage;
 #[rustfmt::skip]
 pub mod context_usage_fixtures;
+#[rustfmt::skip]
+pub mod thread_row;
+#[rustfmt::skip]
+pub mod thread_row_fixtures;

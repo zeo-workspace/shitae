@@ -103,6 +103,18 @@ impl<'a> Arguments<'a> {
         Ok(format!(".{method}({ty}::{variant})"))
     }
 
+    /// `call` when the argument is `true`. Fixed in the document, like a name: the call takes
+    /// no value that data could give.
+    fn flag(&mut self, name: &str, call: &str) -> Result<String, GenError> {
+        match self.left.remove(name) {
+            None | Some("false") => Ok(String::new()),
+            Some("true") => Ok(call.to_owned()),
+            Some(source) => {
+                Err(self.refuse(format!("`{name}` is `{source}`; it must be true or false")))
+            }
+        }
+    }
+
     fn finish(self) -> Result<(), GenError> {
         match self.left.keys().next() {
             Some(extra) => Err(self.refuse(format!("it does not take `{extra}`"))),
@@ -203,6 +215,8 @@ impl ViewWriter {
                 calls = vec![
                     arguments.named("size", "size", "LabelSize", LABEL_SIZES)?,
                     arguments.named("color", "color", "Color", COLORS)?,
+                    arguments.flag("mono", ".buffer_font(cx)")?,
+                    arguments.flag("truncate", ".truncate()")?,
                 ];
             }
             "icon" => {

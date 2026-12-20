@@ -1,7 +1,7 @@
 # Toolkits and designers compared
 
 Surveyed 2026-12-19 from crates.io, each project's README, changelog or documentation, and
-GPUI 0.3.0's source. **Nothing here but Shitae was run**: a "yes" is the project's own claim.
+GPUI 0.3.0's source. **Only Shitae and three GPUI designers were run**; elsewhere a "yes" is the project's own claim.
 "—" means not stated where we looked, which is not the same as "no". The earlier
 [`PRIOR-ART.md`](PRIOR-ART.md) covers what Shitae takes or avoids from each designer.
 
@@ -57,7 +57,7 @@ From each README, documentation and source; three were also run, see
 | [GPUI Forge](https://github.com/skamansam/gpui-forge) 1.1.10 | 2026-10-25 · 2026-12 | `.forge.yaml` | loaded at run time, or Rust | ~60, `gpui-kit` | Linux, macOS, Windows, web; very active |
 | [Kit Designer](https://github.com/antipro/KitDesigner) 0.11.0 | 2026-11-30 · 2026-12 | `.gxml` (XML) | loaded at run time, no Rust | 99, `gpui-kit` | Linux, macOS, Windows; very active |
 | [ForgeUI](https://github.com/jotaemeiuy/forgeui) | 2026-12-17 · 2026-12 | JSON | Rust, planned | 5 | first commit: cannot save or export |
-| **Shitae** 0.0.2 | 2026-12-19 | `.shitae` (RON) | Rust, one way | plain GPUI, or 4 of Zed's | proof of concept |
+| **Shitae** 0.0.3 | 2026-12-20 | `.shitae` (RON) | Rust, one way | plain GPUI, or 4 of Zed's | proof of concept |
 
 ### Feature by feature
 
@@ -169,9 +169,9 @@ Design tools written with GPUI, which draw pictures of interfaces and not GPUI v
 
 | Area | Now | Limit |
 |---|---|---|
-| Layout | row, column, gap, padding, margin, width and height with minimum and maximum, scroll, grow, align, justify | no grid, wrap or absolute position; the view's root cannot scroll; no visible scrollbar |
-| Style | background, border, radius, shadow, text color, size and weight, hover; theme or fixed colors | no gradient, opacity, image, animation, per-corner radius; no focus or pressed style |
-| Text | fixed or bound | one style per text; no italics, alignment, ellipsis or links |
+| Layout | row, column, gap, padding, margin, width and height with minimum and maximum, scroll, grow, fill, wrap, absolute position, align, justify | no grid; the view's root cannot scroll; no visible scrollbar |
+| Style | background, border, radius, shadow, text color, size and weight, hover; opacity, one-side borders; theme or fixed colors | no gradient, image, animation, per-corner radius; no focus or pressed style |
+| Text | fixed or bound; cut with "…", alignment, italics, monospaced | one style per text; no links |
 | Data | text, yes/no, integer, list of records | no decimals, dates or enums; expressions compare and read, they do not compute |
 | Repeats and conditions | any node, per item, with variants | lists are drawn whole: long ones need a virtualized list, written in Rust |
 | Controls | Zed kit: label, icon, button, icon button | **no input field, checkbox, select, menu, tab or dialog**: bring them as Rust components |
@@ -185,13 +185,10 @@ Not yet for: forms, settings pages, anything a user types into, or an applicatio
 
 ## What would close the gap, by value for effort
 
-1. **Ellipsis, wrap and text alignment**: style ops GPUI already has; one entry each in the op
-   table. (Scroll, margin and size limits were here until 2026-12-19, and are done.)
-2. **Inspector controls** for share, palette, shadow and hover.
-3. **More of Zed's controls**: checkbox, switch, toggle, divider, then input and menu.
-4. **A view inside a view**, so a screen can be composed.
-5. **Accessibility roles and labels** in the inspector.
-6. **`gpui-kit` as a second kit**: 75+ controls, Apache-2.0, 1.0 since 2026-12-14. It would make
+1. **More of Zed's controls**: checkbox, switch, toggle, divider, then input and menu.
+2. **A view inside a view**, so a screen can be composed.
+3. **Accessibility roles and labels** in the inspector.
+4. **`gpui-kit` as a second kit**: 75+ controls, Apache-2.0, 1.0 since 2026-12-14. It would make
    Shitae useful outside Zeo, and puts it beside the designers that already target it.
 
 ## Sources (read 2026-12-19)

@@ -1,0 +1,38 @@
+# `shitae-shot`: a picture of every state of a design, with no window and no display.
+# A workspace of its own because it needs GPUI's `test-support`: as a member, its crates would
+# enter the editor's lock file (and the Gentoo package's list), and a whole-workspace build
+# would turn the feature on in the editor too.
+[workspace]
+
+[package]
+name = "shitae-shot"
+description = "Draws every state of a Shitae document to PNG files, with no window."
+version = "0.0.3"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[features]
+# For a GPUI newer than crates.io's 0.3.0, such as the one in Zed's tree: its pictures come as
+# BGRA (`gpui::BgraImage`). `kit-zed` turns it on.
+bgra-pictures = []
+
+[dependencies]
+gpui = { version = "=0.3.0", features = ["test-support"] }
+gpui_platform = { version = "=0.3.0", features = ["test-support"] }
+gpui_renderer_wgpu = "=0.3.0"
+# Already in GPUI's own graph; named for writing and reading PNG.
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+shitae = { path = "../crates/shitae" }
+shitae-doc = { path = "../crates/shitae-doc" }
+shitae-render = { path = "../crates/shitae-render" }
+
+[profile.dev]
+debug = "none"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

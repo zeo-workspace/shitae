@@ -25,10 +25,13 @@ pub fn set_up(cx: &mut App) -> Result<ShitaeTheme, String> {
     GlobalTheme::update_theme(cx, theme);
     let theme = cx.theme();
     shitae::log_event("zed_theme", &[("name", theme.name.to_string())]);
+    let mono = theme::theme_settings(cx).buffer_font(cx).family.clone();
     // The names are `ThemeColors`' own fields, so generated code can say `colors.<token>`.
     let tokens = theme
         .colors()
         .iter()
         .map(|(field, value)| (SharedString::from(field.as_ref().to_owned()), value));
-    Ok(ShitaeTheme::new(tokens).with_palette(theme.accents().0.to_vec()))
+    Ok(ShitaeTheme::new(tokens)
+        .with_palette(theme.accents().0.to_vec())
+        .with_mono_font(mono))
 }

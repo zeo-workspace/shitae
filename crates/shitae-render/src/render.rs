@@ -276,7 +276,8 @@ impl Walk<'_> {
             element = element.track_scroll(&handle);
         }
         if !marks.is_empty() {
-            element = element.relative().children(
+            // Already what GPUI does by default; an absolute node must stay absolute.
+            element = element.children(
                 marks
                     .into_iter()
                     .map(|mark| mark.left(origin.x).top(origin.y)),

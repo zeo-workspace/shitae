@@ -1,0 +1,57 @@
+// Zed's label where space runs out: cut, monospaced, and beside a button that keeps its size.
+(
+    shitae: 1,
+    name: "thread_row",
+    props: [
+        (name: "title", ty: Text),
+        (name: "branch", ty: Text),
+        (name: "unread", ty: Int),
+        (name: "done", ty: Bool),
+    ],
+    root: (
+        id: "tr-root",
+        name: "ThreadRow",
+        kind: Column,
+        style: [Bg(Theme("panel_background")), Border(W1), BorderColor(Theme("border"))],
+        children: [
+            (
+                id: "tr-row",
+                name: "row",
+                kind: Row,
+                style: [W(Full), P(S2), Gap(S2), BorderB(W1), BorderColor(Theme("border"))],
+                variants: [(when: "props.done", style: [Opacity(50)])],
+                children: [
+                    (
+                        id: "tr-title",
+                        name: "title",
+                        kind: Component(name: "label", props: {"text": "props.title", "size": "\"small\"", "truncate": "true"}),
+                        style: [Fill, MinW(Px(0.0))],
+                    ),
+                    (
+                        id: "tr-branch",
+                        name: "branch",
+                        kind: Component(name: "label", props: {"text": "props.branch", "size": "\"xsmall\"", "color": "\"muted\"", "mono": "true", "truncate": "true"}),
+                        style: [W(Px(90.0)), FlexNone],
+                    ),
+                    (
+                        id: "tr-open",
+                        name: "open",
+                        kind: Component(name: "icon_button", props: {"id": "\"thread-open\"", "icon": "\"dash\"", "size": "\"small\""}),
+                    ),
+                ],
+            ),
+            (
+                id: "tr-note",
+                name: "note",
+                kind: Component(name: "label", props: {"text": "props.title", "color": "\"muted\"", "truncate": "true"}),
+            ),
+            (
+                id: "tr-count",
+                name: "count",
+                kind: Text(Bind("props.unread")),
+                when: Some("props.unread > 0"),
+                style: [Absolute, Top(S1), Right(S1), Px(S1), Rounded(Full), Mono, TextSize(Xs), Bg(Theme("text_accent")), TextColor(Theme("background"))],
+            ),
+        ],
+    ),
+)

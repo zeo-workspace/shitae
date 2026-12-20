@@ -4,10 +4,10 @@ resolver = "3"
 members = ["crates/*"]
 # `examples/` holds a project with a workspace of its own (M5); shitae-equiv depends on its
 # components crate as a plain path dependency, not as a member of this workspace.
-exclude = ["kit-zed", "spike-hot-reload", "spike-cross-crate", "ARCHIVED", "examples"]
+exclude = ["kit-zed", "shot", "spike-hot-reload", "spike-cross-crate", "ARCHIVED", "examples"]
 
 [workspace.package]
-version = "0.0.2"
+version = "0.0.3"
 edition = "2024"
 license = "Apache-2.0"
 publish = false

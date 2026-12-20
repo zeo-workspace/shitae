@@ -1,8 +1,12 @@
-full count: canvas 0, generated code 0 pixels from Zeo's card, 2013 colors -> equal
-full count, pointer over a row: canvas 0, generated code 0 pixels from Zeo's card, 2133 colors -> equal
-full count, pointer gone again: canvas 0, generated code 0 pixels from Zeo's card, 2013 colors -> equal
+full count: canvas 0, generated code 0 pixels from the first cell, 2013 colors -> equal
+full count, pointer over a row: canvas 0, generated code 0 pixels from the first cell, 2133 colors -> equal
+full count, pointer gone again: canvas 0, generated code 0 pixels from the first cell, 2013 colors -> equal
 control, hovered or not: 284.204 differing pixels -> the test sees differences
-estimated: canvas 0, generated code 0 pixels from Zeo's card, 2523 colors -> equal
-loading: canvas 0, generated code 0 pixels from Zeo's card, 1007 colors -> equal
-failed: canvas 0, generated code 0 pixels from Zeo's card, 1031 colors -> equal
+estimated: canvas 0, generated code 0 pixels from the first cell, 2523 colors -> equal
+loading: canvas 0, generated code 0 pixels from the first cell, 1007 colors -> equal
+failed: canvas 0, generated code 0 pixels from the first cell, 1031 colors -> equal
 control, full count or estimated: 1824.08 differing pixels -> the test sees differences
+fits: canvas 0, generated code 0 pixels from the first cell, 498 colors -> equal
+cut: canvas 0, generated code 0 pixels from the first cell, 1663 colors -> equal
+done: canvas 0, generated code 0 pixels from the first cell, 664 colors -> equal
+control, short or long names: 1319.36 differing pixels -> the test sees differences

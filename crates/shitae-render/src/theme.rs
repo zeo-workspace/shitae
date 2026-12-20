@@ -13,6 +13,7 @@ const MISSING_TOKEN: u32 = 0xff00ff;
 pub struct ShitaeTheme {
     tokens: Vec<(SharedString, Hsla)>,
     palette: Vec<Hsla>,
+    mono_font: SharedString,
 }
 
 impl ShitaeTheme {
@@ -32,7 +33,18 @@ impl ShitaeTheme {
                 .iter()
                 .map(|value| rgb(*value).into())
                 .collect(),
+            mono_font: SharedString::new_static(shitae_kit_gpui::MONO_FONT),
         }
+    }
+
+    /// The family `StyleOp::Mono` draws with, instead of Shitae's own.
+    pub fn with_mono_font(mut self, family: SharedString) -> Self {
+        self.mono_font = family;
+        self
+    }
+
+    pub fn mono_font(&self) -> SharedString {
+        self.mono_font.clone()
     }
 
     /// The colors `Color::Palette` counts through, instead of Shitae's own.

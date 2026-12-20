@@ -49,6 +49,30 @@ pub enum StyleOp {
     ScrollY,
     /// Neither grows nor shrinks, e.g. a swatch beside a long name.
     FlexNone,
+    /// Takes the space its siblings leave, whatever its own content needs.
+    Fill,
+    /// Children that do not fit continue on the next line.
+    Wrap,
+    /// One line, cut with "…" where it does not fit. In a row the node also needs `MinW(Px(0))`.
+    Truncate,
+    AlignText(TextAlign),
+    Italic,
+    /// The project's monospaced font.
+    Mono,
+    /// In hundredths: 100 is opaque.
+    Opacity(u8),
+    /// The hand, over something that can be clicked.
+    Pointer,
+    BorderT(BorderWidth),
+    BorderR(BorderWidth),
+    BorderB(BorderWidth),
+    BorderL(BorderWidth),
+    /// Out of the flow, placed against its parent with `Top`, `Right`, `Bottom` and `Left`.
+    Absolute,
+    Top(Space),
+    Right(Space),
+    Bottom(Space),
+    Left(Space),
 }
 
 impl StyleOp {
@@ -188,6 +212,13 @@ pub enum Align {
     Start,
     Center,
     End,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TextAlign {
+    Left,
+    Center,
+    Right,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]

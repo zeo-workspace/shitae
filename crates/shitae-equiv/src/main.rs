@@ -1,9 +1,10 @@
-//! `shitae-equiv [--components|--messages] <view.shitae> <fixtures.ron> <fixture name>`: draws the
+//! `shitae-equiv [--components|--messages|--threads] <view.shitae> <fixtures.ron> <fixture name>`: draws the
 //! fixture through the interpreter (left) and through the generated code (right), in two
 //! cells of the same size at whole-pixel offsets, so `scripts/m3-equivalence.sh` can compare
 //! the halves. `--components` draws the M5 example: the interpreter calls `option_row`
 //! through a registry, as a launcher would; the generated code calls it directly.
-//! `--messages` draws `examples/message_list.shitae`: margins, limits and scrolling.
+//! `--messages` draws `examples/message_list.shitae`: margins, limits and scrolling;
+//! `--threads` draws `examples/thread_list.shitae`: cut text, borders by side, placement.
 //!
 //! The generated modules are checked in and kept fresh by `shitae-gen`'s tests.
 
@@ -46,6 +47,7 @@ enum Example {
     /// The M5 example, with `option_row` registered for the interpreter.
     Components,
     MessageList,
+    ThreadList,
 }
 
 struct Pair {
@@ -117,6 +119,8 @@ impl Render for Pair {
             }
             Example::MessageList => generated::message_list_fixtures::props_from_value(&self.props)
                 .map(|props| generated::message_list::message_list(&props, &colors)),
+            Example::ThreadList => generated::thread_list_fixtures::props_from_value(&self.props)
+                .map(|props| generated::thread_list::thread_list(&props, &colors)),
         };
         if !self.logged {
             self.logged = true;
@@ -145,11 +149,12 @@ fn load() -> Result<(Document, Value, String, Example), String> {
         Example::Components
     } else if flag("--messages") {
         Example::MessageList
+    } else if flag("--threads") {
+        Example::ThreadList
     } else {
         Example::QuestionCard
     };
-    let usage =
-        "usage: shitae-equiv [--components|--messages] <view.shitae> <fixtures.ron> <fixture name>";
+    let usage = "usage: shitae-equiv [--components|--messages|--threads] <view.shitae> <fixtures.ron> <fixture name>";
     let (Some(document), Some(fixtures), Some(name)) = (args.next(), args.next(), args.next())
     else {
         return Err(usage.to_owned());
@@ -178,6 +183,10 @@ fn main() -> ExitCode {
         }
     };
     application().run(move |cx: &mut App| {
+        // As off-screen pictures smooth text (scripts/shot-proof.sh compares the two).
+        if std::env::var_os("SHITAE_EQUIV_GRAY").is_some() {
+            cx.set_text_rendering_mode(gpui::TextRenderingMode::Grayscale);
+        }
         let bounds = Bounds::new(point(px(0.), px(0.)), size(px(WINDOW.0), px(WINDOW.1)));
         let opening = cx.open_window(
             WindowOptions {

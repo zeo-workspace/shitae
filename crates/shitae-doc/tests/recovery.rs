@@ -4,7 +4,8 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
 use shitae_doc::recovery::{
-    RecoveryError, RecoveryRecord, read_recovery, recovery_path, remove_recovery, write_recovery,
+    RecoveryError, RecoveryRecord, find_moved, read_recovery, recovery_path, remove_recovery,
+    write_recovery,
 };
 
 type Outcome = Result<(), Box<dyn std::error::Error>>;
@@ -82,5 +83,32 @@ fn a_damaged_file_is_an_error_not_an_empty_result() -> Outcome {
     std::fs::write(&file, "(path: \"/a/ca")?;
     let read = read_recovery(&file, Path::new("/a/card.shitae"));
     assert!(matches!(read, Err(RecoveryError::Ron(..))));
+    Ok(())
+}
+
+/// A move keeps a file's times; a document that is still where it was did not move.
+#[test]
+fn edits_follow_a_document_that_moved_and_no_other() -> Outcome {
+    let state = StateDir::new("moved")?;
+    let old = state.0.join("old/card.shitae");
+    let here = state.0.join("new/card.shitae");
+    let kept = record(&old);
+    let file = recovery_path(&state.0, &old);
+    assert!(find_moved(&state.0, &here, kept.stamps)?.is_none());
+    write_recovery(&file, &kept)?;
+    std::fs::write(file.with_file_name("broken-0.ron"), "(path: ")?;
+
+    let found = find_moved(&state.0, &here, kept.stamps)?;
+    assert_eq!(found, Some((file.clone(), kept.clone())));
+
+    let other_name = state.0.join("new/panel.shitae");
+    assert!(find_moved(&state.0, &other_name, kept.stamps)?.is_none());
+    let other_times = (Some(SystemTime::now()), None);
+    assert!(find_moved(&state.0, &here, other_times)?.is_none());
+    assert!(find_moved(&state.0, &here, (None, None))?.is_none());
+
+    std::fs::create_dir_all(state.0.join("old"))?;
+    std::fs::write(&old, "still here")?;
+    assert!(find_moved(&state.0, &here, kept.stamps)?.is_none());
     Ok(())
 }

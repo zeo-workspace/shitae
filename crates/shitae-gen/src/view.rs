@@ -178,8 +178,9 @@ impl ViewWriter {
                     Target::Zed => self.zed_control(node, name, props, &pad)?,
                     Target::Gpui => self.component_call(node, name, props)?,
                 };
-                // The canvas needs a box to select; the product does not.
-                if self.target == Target::Zed && unstyled(node) {
+                // The canvas needs a box to select; the product does not, except around a
+                // label that gives way: a box does not shrink the way the label alone would.
+                if self.target == Target::Zed && unstyled(node) && !props.contains_key("truncate") {
                     return Ok(call);
                 }
                 format!("div()\n{pad}.child({call})")

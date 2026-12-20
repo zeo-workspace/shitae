@@ -5,6 +5,24 @@ All notable changes to Shitae are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.3] — 2026-12-20
+
+### Added
+
+- **`shitae-shot`**: a PNG of every example of a design, with no window and no display, and
+  `--compare` to find which ones changed. Built from source (`shot/`); with Zed's look in `kit-zed`.
+- **Small styles**: text cut with "…", fill the space left, wrap, text alignment, italics, a
+  monospaced font, opacity, a line on one side, the hand pointer, and absolute placement.
+  `examples/thread_list.shitae` shows them.
+- **In the inspector**: shadow, the style under the mouse, a width or height share and a palette color
+  read from the view's data. Until now these were edited in the file.
+- Zed's `label` takes `truncate` and `mono`.
+- Unsaved edits are offered after their design's file or folder moved.
+
+### Fixed
+
+- Selecting a layer no longer sets its position, which would have moved an absolute one.
+
 ## [0.0.2] — 2026-12-19
 
 ### Added

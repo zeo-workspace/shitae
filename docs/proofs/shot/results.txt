@@ -1,0 +1,20 @@
+PASS question_card: drawn with no display
+PASS question_card: one picture per example (6)
+PASS question_card: a second run is identical
+PASS message_list: drawn with no display
+PASS message_list: one picture per example (3)
+PASS message_list: a second run is identical
+PASS thread_list: drawn with no display
+PASS thread_list: one picture per example (2)
+PASS thread_list: a second run is identical
+PASS one example changed: exit 1
+PASS one example changed: only that one is named
+PASS one example changed: only that one is written
+PASS a misspelled color: exit 1
+PASS a misspelled color: named
+PASS an unknown example: exit 2
+PASS a missing design: exit 2
+PASS the same as in a window (0 pixels differ)
+PASS and the cut is not blank
+PASS Zed's kit: Zeo's card, drawn with no display
+PASS Zed's kit: a second run is identical

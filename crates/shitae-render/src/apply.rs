@@ -4,7 +4,7 @@
 use gpui::{DefiniteLength, FontWeight, Length, Overflow, Styled, px, relative, rems};
 use shitae_doc::StyleOp;
 use shitae_doc::style::{
-    Align, BorderWidth, Justify, Radius, SHARE_WHOLE, Shadow, Size, Space, TextSize,
+    Align, BorderWidth, Justify, Radius, SHARE_WHOLE, Shadow, Size, Space, TextAlign, TextSize,
 };
 
 use crate::theme::ShitaeTheme;
@@ -117,6 +117,29 @@ fn apply_op<E: Styled>(mut element: E, op: &StyleOp, theme: &ShitaeTheme, value:
             element
         }
         StyleOp::FlexNone => element.flex_none(),
+        StyleOp::Fill => element.flex_1(),
+        StyleOp::Wrap => element.flex_wrap(),
+        StyleOp::Truncate => element.truncate(),
+        StyleOp::AlignText(TextAlign::Left) => element.text_left(),
+        StyleOp::AlignText(TextAlign::Center) => element.text_center(),
+        StyleOp::AlignText(TextAlign::Right) => element.text_right(),
+        StyleOp::Italic => element.italic(),
+        StyleOp::Mono => element.font_family(theme.mono_font()),
+        StyleOp::Opacity(percent) => element.opacity(f32::from(*percent) / 100.),
+        StyleOp::Pointer => element.cursor_pointer(),
+        StyleOp::BorderT(BorderWidth::W1) => element.border_t_1(),
+        StyleOp::BorderT(BorderWidth::W2) => element.border_t_2(),
+        StyleOp::BorderR(BorderWidth::W1) => element.border_r_1(),
+        StyleOp::BorderR(BorderWidth::W2) => element.border_r_2(),
+        StyleOp::BorderB(BorderWidth::W1) => element.border_b_1(),
+        StyleOp::BorderB(BorderWidth::W2) => element.border_b_2(),
+        StyleOp::BorderL(BorderWidth::W1) => element.border_l_1(),
+        StyleOp::BorderL(BorderWidth::W2) => element.border_l_2(),
+        StyleOp::Absolute => element.absolute(),
+        StyleOp::Top(space) => element.top(length(*space)),
+        StyleOp::Right(space) => element.right(length(*space)),
+        StyleOp::Bottom(space) => element.bottom(length(*space)),
+        StyleOp::Left(space) => element.left(length(*space)),
         StyleOp::Weight(weight) => element.font_weight(FontWeight(weight.value())),
     }
 }

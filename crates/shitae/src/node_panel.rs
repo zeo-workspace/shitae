@@ -14,6 +14,7 @@ use shitae_doc::{
 
 use crate::editor::{Editor, TextTarget};
 use crate::inspector::style_sections;
+use crate::pickers::StyleTarget;
 use crate::widgets::{
     BOUND, EditorHandler, FAINT, GRAPHITE, INK, LINE, MUTED, PANEL, PENCIL, button, command_button,
     field, section, stepper,
@@ -207,13 +208,13 @@ fn panel_frame() -> Div {
     div().flex().flex_shrink_0().h_full().min_h_0()
 }
 
-/// Which style the sections below edit: the base, or one variant (with its condition), and
+/// Which style the sections below edit: the base, the one under the pointer, or one variant, and
 /// a button that adds a variant on the first condition in scope and switches to it.
 fn style_target_section(editor: &Editor, node: &Node, cx: &mut Context<Editor>) -> Div {
     let current = editor.style_target_of(node);
-    let pick = |index: Option<usize>| -> EditorHandler {
+    let pick = |target: StyleTarget| -> EditorHandler {
         Box::new(move |editor, _, cx| {
-            editor.style_target = index;
+            editor.style_target = target;
             cx.notify();
         })
     };
@@ -221,8 +222,8 @@ fn style_target_section(editor: &Editor, node: &Node, cx: &mut Context<Editor>) 
         button(
             "style-base",
             "base",
-            current.is_none(),
-            Some(pick(None)),
+            current == StyleTarget::Base,
+            Some(pick(StyleTarget::Base)),
             cx,
         )
         .into_any_element(),
@@ -232,8 +233,8 @@ fn style_target_section(editor: &Editor, node: &Node, cx: &mut Context<Editor>) 
             button(
                 format!("style-variant-{index}"),
                 format!("while {}", variant.when),
-                current == Some(index),
-                Some(pick(Some(index))),
+                current == StyleTarget::Variant(index),
+                Some(pick(StyleTarget::Variant(index))),
                 cx,
             )
             .into_any_element(),
@@ -257,12 +258,27 @@ fn style_target_section(editor: &Editor, node: &Node, cx: &mut Context<Editor>) 
                     },
                 };
                 if editor.run(command, cx) {
-                    editor.style_target = Some(index);
+                    editor.style_target = StyleTarget::Variant(index);
                 }
             },
         ) as EditorHandler
     });
     targets.push(button("style-add-variant", "+ variant", false, add, cx).into_any_element());
+    // Not on the root: its caller owns the element id a hover needs.
+    let root = editor.document.as_ref().map(|document| &document.root.id);
+    if root != Some(&node.id) {
+        let on = current == StyleTarget::Hover;
+        targets.push(
+            button(
+                "style-hover",
+                "mouse over",
+                on,
+                Some(pick(StyleTarget::Hover)),
+                cx,
+            )
+            .into_any_element(),
+        );
+    }
     section("Style of")
         .child(field("Editing", targets))
         .child(
@@ -313,8 +329,10 @@ pub fn node_panel(editor: &Editor, cx: &mut Context<Editor>) -> Div {
     sections.push(style_target_section(editor, &node, cx));
     // The style sections read `style`: show them the chosen variant's ops instead.
     let mut styled = node.clone();
-    if let Some(index) = editor.style_target_of(&node) {
-        styled.style = node.variants[index].style.clone();
+    match editor.style_target_of(&node) {
+        StyleTarget::Base => {}
+        StyleTarget::Variant(index) => styled.style = node.variants[index].style.clone(),
+        StyleTarget::Hover => styled.style = node.hover.clone(),
     }
     sections.extend(style_sections(editor, &styled, cx));
     panel_frame().child(

@@ -1,0 +1,16 @@
+{"ts_ms":1797737446316,"event":"start","version":"0.0.2","components":""}
+{"ts_ms":1797737446352,"event":"open","document":"<work>/thread_list.shitae","fixtures":"<work>/thread_list.fixtures.ron"}
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+{"ts_ms":1797737446656,"event":"load","document":"<work>/thread_list.shitae","warnings":"0","ms":"1"}
+{"ts_ms":1797737449940,"event":"save","document":"<work>/thread_list.shitae","bytes":"6054","ms":"2"}
+{"ts_ms":1797737456352,"event":"save","document":"<work>/thread_list.shitae","bytes":"6442","ms":"2"}
+{"ts_ms":1797737459427,"event":"save","document":"<work>/thread_list.shitae","bytes":"6054","ms":"5"}
+{"ts_ms":1797737463513,"event":"save","document":"<work>/thread_list.shitae","bytes":"6442","ms":"2"}
+{"ts_ms":1797737467076,"event":"save","document":"<work>/thread_list.shitae","bytes":"6208","ms":"2"}
+{"ts_ms":1797737467672,"event":"start","version":"0.0.2","components":""}
+{"ts_ms":1797737467709,"event":"open","document":"<work>/thread_list.shitae","fixtures":"<work>/thread_list.fixtures.ron"}
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+{"ts_ms":1797737467922,"event":"load","document":"<work>/thread_list.shitae","warnings":"0","ms":"1"}
+{"ts_ms":1797737471796,"event":"save","document":"<work>/thread_list.shitae","bytes":"6167","ms":"2"}

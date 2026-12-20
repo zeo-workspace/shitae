@@ -10,7 +10,7 @@ mod zed_kit;
 
 use std::path::Path;
 
-use shitae_doc::{Document, check_document};
+use shitae_doc::{Document, StyleOp, check_document};
 use shitae_launch::scan::{FoundComponent, scan_crate};
 use shitae_launch::write::package_name;
 
@@ -142,15 +142,21 @@ fn validate(document: &Document, target: Target) -> Result<(), GenError> {
                 .to_owned(),
         });
     }
+    if root.style_ops().any(|op| *op == StyleOp::Absolute) {
+        return Err(GenError::Unsupported {
+            node: root.id.clone(),
+            what: "`Absolute` on the root (its caller places it; put it on a child)".to_owned(),
+        });
+    }
     // Zed's table is in Zed's tree; there, rustc reports a token that does not exist.
     if target == Target::Zed {
         return Ok(());
     }
     for node in document.nodes() {
         for op in node.style_ops() {
-            if let shitae_doc::StyleOp::Bg(shitae_doc::style::Color::Theme(name))
-            | shitae_doc::StyleOp::TextColor(shitae_doc::style::Color::Theme(name))
-            | shitae_doc::StyleOp::BorderColor(shitae_doc::style::Color::Theme(name)) = op
+            if let StyleOp::Bg(shitae_doc::style::Color::Theme(name))
+            | StyleOp::TextColor(shitae_doc::style::Color::Theme(name))
+            | StyleOp::BorderColor(shitae_doc::style::Color::Theme(name)) = op
                 && shitae_kit_gpui::token(name).is_none()
             {
                 return Err(GenError::UnknownToken(name.clone()));
@@ -213,7 +219,7 @@ pub fn generate_with(
     out.push_str(&format!("use gpui::{{{}}};\n", gpui.join(", ")));
     let mut kit = vec!["Colors"];
     kit.extend(
-        ["get", "palette"]
+        ["MONO_FONT", "get", "palette"]
             .iter()
             .filter(|name| writer.uses.contains(*name)),
     );

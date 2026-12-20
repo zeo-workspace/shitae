@@ -1,12 +1,13 @@
 //! The inspector's last two style sections: the margin around a node, and how far it may
 //! grow. Scrolling sits with the limits because it does nothing without one.
 
-use gpui::{AnyElement, Context, Div, IntoElement, ParentElement, Styled, div, rgb};
+use gpui::{Context, Div, IntoElement, ParentElement, Styled, div, rgb};
 use shitae_doc::style::{Size, Space};
 use shitae_doc::{Kind, Node, StyleOp};
 
+use crate::details::detail_sections;
 use crate::editor::Editor;
-use crate::pickers::{Ops, find, scale_stepper, size_controls};
+use crate::pickers::{Ops, find, op_toggle, scale_stepper, size_controls};
 use crate::widgets::{FAINT, command_button, field, section};
 
 fn margin(
@@ -22,19 +23,6 @@ fn margin(
         label,
         scale_stepper(id, &Space::ALL, current, shown, make, ops, cx),
     )
-}
-
-fn scroll_toggle(
-    id: &'static str,
-    label: &'static str,
-    node: &Node,
-    op: StyleOp,
-    ops: &Ops,
-    cx: &mut Context<Editor>,
-) -> AnyElement {
-    let on = node.style.contains(&op);
-    let command = if on { ops.clear(op) } else { ops.set(op) };
-    command_button(id, label, on, command, cx).into_any_element()
 }
 
 pub fn limit_sections(node: &Node, ops: &Ops, cx: &mut Context<Editor>) -> Vec<Div> {
@@ -79,7 +67,16 @@ pub fn limit_sections(node: &Node, ops: &Ops, cx: &mut Context<Editor>) -> Vec<D
         ("Min height", "min-h", size(pick!(MinH)), StyleOp::MinH),
         ("Max height", "max-h", size(pick!(MaxH)), StyleOp::MaxH),
     ] {
-        let controls = size_controls(id, "none", current, make, ops, cx);
+        let mut controls = size_controls(id, "none", current.clone(), make, ops, cx);
+        // Lets a text shrink below its own length, which cutting it with "…" needs in a row.
+        if label.starts_with("Min") {
+            let zero = Size::Px(0.0);
+            let on = current == Some(zero.clone());
+            controls.push(
+                command_button(format!("{id}-0"), "0", on, ops.set(make(zero)), cx)
+                    .into_any_element(),
+            );
+        }
         limits = limits.child(field(label, controls));
     }
     if matches!(node.kind, Kind::Div | Kind::Row | Kind::Column) {
@@ -87,8 +84,8 @@ pub fn limit_sections(node: &Node, ops: &Ops, cx: &mut Context<Editor>) -> Vec<D
             .child(field(
                 "Scroll",
                 vec![
-                    scroll_toggle("scroll-y", "Vertical", node, StyleOp::ScrollY, ops, cx),
-                    scroll_toggle("scroll-x", "Horizontal", node, StyleOp::ScrollX, ops, cx),
+                    op_toggle("scroll-y", "Vertical", node, StyleOp::ScrollY, ops, cx),
+                    op_toggle("scroll-x", "Horizontal", node, StyleOp::ScrollX, ops, cx),
                 ],
             ))
             .child(
@@ -98,5 +95,7 @@ pub fn limit_sections(node: &Node, ops: &Ops, cx: &mut Context<Editor>) -> Vec<D
                     .child("Scrolling needs a limit: a height, or a max height."),
             );
     }
-    vec![margins, limits]
+    let mut sections = vec![margins, limits];
+    sections.extend(detail_sections(node, ops, cx));
+    sections
 }

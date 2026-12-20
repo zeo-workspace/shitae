@@ -42,7 +42,8 @@ grep -q 'PROOF: a component panics' "${work}/components/src/option_row.rs"
 document="${work}/question_card.shitae"
 kept="${work}/state/shitae/recovery"
 
-cargo build -q -p shitae-launch
+cargo build -q -p shitae-launch -p shitae
+program="${root}/target/recovery-launcher/debug/shitae-launcher"
 target/debug/shitae-launch --write-only "${work}/components" "${document}" \
 	"${work}/question_card.fixtures.ron" >/dev/null 2>&1
 (cd "${work}" && CARGO_TARGET_DIR="${root}/target/recovery-launcher" cargo build -q)
@@ -60,7 +61,7 @@ start_app() {
 	log="${out}/app-${runs}.log"
 	env -i PATH="${PATH}" HOME="${HOME}" LANG="${LANG:-C.UTF-8}" DISPLAY="${display}" \
 		XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-}" XDG_STATE_HOME="${work}/state" \
-		"${root}/target/recovery-launcher/debug/shitae-launcher" "${document}" >"${log}" 2>&1 &
+		"${program}" "${document}" >"${log}" 2>&1 &
 	app="$!"
 	pids+=("${app}")
 	wait_log '"event":"load"'
@@ -144,8 +145,20 @@ gap_under_banner=(1223 411)
 	start_app
 	check "and offered at the next start" grep -q recovery_found "${log}"
 	kill_app
+
+	mkdir "${work}/elsewhere"
+	mv "${work}"/question_card.* "${work}/elsewhere/"
+	document="${work}/elsewhere/question_card.shitae"
+	program="${root}/target/debug/shitae" # the launcher opens the path it was written for
+	start_app
+	check "the document moved: its edits are offered there" grep -q '"moved_from"' "${log}"
+	click "${restore[@]}"
+	check "restored: kept once, under the new path" \
+		grep -qF elsewhere/question_card.shitae "${kept}"/*.ron
+	check "restored: the old copy is gone" test "$(kept_files)" = 1
+	kill_app
 } >"${out}/results.txt" # not a pipe: a subshell would lose the pids to stop
 cat "${out}/results.txt"
 sed -i "s|${work}|<work>|g;s|${root}|shitae|g;s|${HOME}|~|g" "${out}"/app-*.log
 grep -q 'NO$' "${out}/results.txt" && exit 1
-[[ "$(wc -l <"${out}/results.txt")" == 14 ]]
+[[ "$(wc -l <"${out}/results.txt")" == 17 ]]

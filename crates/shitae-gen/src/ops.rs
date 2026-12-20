@@ -2,11 +2,21 @@
 //! `shitae-render/src/apply.rs`; the equivalence test holds the two together.
 
 use shitae_doc::StyleOp;
-use shitae_doc::style::{Align, BorderWidth, Color, Justify, SHARE_WHOLE, Size, Space, Weight};
+use shitae_doc::style::{
+    Align, BorderWidth, Color, Justify, SHARE_WHOLE, Size, Space, TextAlign, Weight,
+};
 
 use crate::rust_expr::{compile, int};
 use crate::view::ViewWriter;
 use crate::{GenError, Target, check_identifier};
+
+fn border(side: &str, width: &BorderWidth) -> String {
+    let width = match width {
+        BorderWidth::W1 => 1,
+        BorderWidth::W2 => 2,
+    };
+    format!(".border_{side}_{width}()")
+}
 
 impl ViewWriter {
     pub(crate) fn op(&mut self, op: &StyleOp) -> Result<String, GenError> {
@@ -59,6 +69,29 @@ impl ViewWriter {
                 .to_owned()
             }
             StyleOp::FlexNone => ".flex_none()".to_owned(),
+            StyleOp::Fill => ".flex_1()".to_owned(),
+            StyleOp::Wrap => ".flex_wrap()".to_owned(),
+            StyleOp::Truncate => ".truncate()".to_owned(),
+            StyleOp::AlignText(TextAlign::Left) => ".text_left()".to_owned(),
+            StyleOp::AlignText(TextAlign::Center) => ".text_center()".to_owned(),
+            StyleOp::AlignText(TextAlign::Right) => ".text_right()".to_owned(),
+            StyleOp::Italic => ".italic()".to_owned(),
+            StyleOp::Mono if self.target == Target::Zed => ".font_buffer(cx)".to_owned(),
+            StyleOp::Mono => {
+                self.uses.insert("MONO_FONT");
+                ".font_family(MONO_FONT)".to_owned()
+            }
+            StyleOp::Opacity(percent) => format!(".opacity({:?})", f32::from(*percent) / 100.),
+            StyleOp::Pointer => ".cursor_pointer()".to_owned(),
+            StyleOp::BorderT(width) => border("t", width),
+            StyleOp::BorderR(width) => border("r", width),
+            StyleOp::BorderB(width) => border("b", width),
+            StyleOp::BorderL(width) => border("l", width),
+            StyleOp::Absolute => ".absolute()".to_owned(),
+            StyleOp::Top(value) => space("top", value),
+            StyleOp::Right(value) => space("right", value),
+            StyleOp::Bottom(value) => space("bottom", value),
+            StyleOp::Left(value) => space("left", value),
             StyleOp::Weight(weight) => {
                 self.uses.insert("FontWeight");
                 format!(
@@ -85,6 +118,7 @@ impl ViewWriter {
         Ok(match size {
             Size::Full => format!(".{axis}_full()"),
             Size::Auto => format!(".{axis}_auto()"),
+            Size::Px(0.0) => format!(".{axis}_0()"),
             Size::Px(value) => {
                 self.uses.insert("px");
                 format!(".{axis}(px({value:?}))")

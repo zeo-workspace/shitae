@@ -54,6 +54,9 @@ pub fn token(name: &str) -> Option<u32> {
         .map(|(_, value)| *value)
 }
 
+/// The family of monospaced text; GPUI falls back to the interface font where it is missing.
+pub const MONO_FONT: &str = "IBM Plex Mono";
+
 /// The colors data-driven parts count through (`Color::Palette`).
 pub const PALETTE: &[u32] = &[
     0x74ade8, 0xbe5046, 0xbf956a, 0xb477cf, 0x6eb4bf, 0xd07277, 0xdec184, 0xa1c181,

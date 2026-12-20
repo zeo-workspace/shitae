@@ -8,12 +8,19 @@ pub fn log_event(event: &str, fields: &[(&str, String)]) {
         .duration_since(UNIX_EPOCH)
         .map(|elapsed| elapsed.as_millis())
         .unwrap_or(0);
-    let mut line = format!("{{\"ts_ms\":{ts_ms},\"event\":{}", json_string(event));
-    for (key, value) in fields {
-        line.push_str(&format!(",{}:{}", json_string(key), json_string(value)));
-    }
-    line.push('}');
-    eprintln!("{line}");
+    let rest = json_line(fields);
+    let comma = if fields.is_empty() { "" } else { "," };
+    let event = json_string(event);
+    eprintln!("{{\"ts_ms\":{ts_ms},\"event\":{event}{comma}{}", &rest[1..]);
+}
+
+/// `fields` as one JSON object of strings.
+pub fn json_line(fields: &[(&str, String)]) -> String {
+    let fields: Vec<String> = fields
+        .iter()
+        .map(|(key, value)| format!("{}:{}", json_string(key), json_string(value)))
+        .collect();
+    format!("{{{}}}", fields.join(","))
 }
 
 fn json_string(text: &str) -> String {

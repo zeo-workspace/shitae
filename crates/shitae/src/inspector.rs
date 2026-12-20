@@ -5,6 +5,7 @@ use gpui::{AnyElement, Context, Div, IntoElement, ParentElement, Styled, div, rg
 use shitae_doc::style::{Align, BorderWidth, Color, Justify, Radius, Space, TextSize, Weight};
 use shitae_doc::{EditCommand, Kind, Node, StyleOp};
 
+use crate::details::data_section;
 use crate::editor::Editor;
 use crate::limits::limit_sections;
 use crate::pickers::{Ops, color_picker, find, scale_stepper, size_controls};
@@ -13,7 +14,7 @@ use crate::widgets::{FAINT, command_button, field, section};
 pub fn style_sections(editor: &Editor, node: &Node, cx: &mut Context<Editor>) -> Vec<Div> {
     let ops = Ops {
         node: node.id.clone(),
-        variant: editor.style_target_of(node),
+        target: editor.style_target_of(node),
     };
     let tokens = editor.theme.token_names();
     let mut sections = Vec::new();
@@ -368,5 +369,6 @@ pub fn style_sections(editor: &Editor, node: &Node, cx: &mut Context<Editor>) ->
             )),
     );
     sections.extend(limit_sections(node, &ops, cx));
+    sections.extend(data_section(editor, node, &ops, cx));
     sections
 }

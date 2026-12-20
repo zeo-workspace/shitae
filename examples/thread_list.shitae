@@ -1,0 +1,86 @@
+// The small styles Zeo's panels lean on, held to the generated code by m3-equivalence.sh: cut
+// text, space that fills, a monospaced font, one-side borders, opacity, wrapped tags, and a
+// badge placed over a corner.
+(
+    shitae: 1,
+    name: "thread_list",
+    props: [
+        (name: "threads", ty: List([
+            (name: "title", ty: Text),
+            (name: "branch", ty: Text),
+            (name: "current", ty: Bool),
+            (name: "done", ty: Bool),
+            (name: "unread", ty: Int),
+        ])),
+        (name: "tags", ty: List([(name: "label", ty: Text)])),
+        (name: "note", ty: Text),
+    ],
+    root: (
+        id: "tl-root",
+        name: "ThreadList",
+        kind: Column,
+        style: [W(Px(300.0)), Bg(Theme("panel")), TextColor(Theme("text")), TextSize(Sm)],
+        children: [
+            (
+                id: "tl-row",
+                name: "row",
+                kind: Row,
+                repeat: Some((over: "props.threads", item: "thread")),
+                style: [W(Full), Px(S3), Py(S2), Gap(S2), BorderB(W1), BorderColor(Theme("border")), Pointer],
+                variants: [
+                    (when: "thread.current", style: [BorderL(W2), BorderColor(Theme("accent")), Bg(Theme("element_selected"))]),
+                    (when: "thread.done", style: [Opacity(50)]),
+                ],
+                children: [
+                    (
+                        id: "tl-title",
+                        name: "title",
+                        kind: Text(Bind("thread.title")),
+                        style: [Fill, MinW(Px(0.0)), Truncate],
+                        variants: [(when: "thread.done", style: [Italic])],
+                    ),
+                    (
+                        id: "tl-branch",
+                        name: "branch",
+                        kind: Text(Bind("thread.branch")),
+                        style: [W(Px(72.0)), FlexNone, Truncate, Mono, TextSize(Xs), AlignText(Right), TextColor(Theme("text_muted"))],
+                    ),
+                    (
+                        id: "tl-unread",
+                        name: "unread",
+                        kind: Text(Bind("thread.unread")),
+                        when: Some("thread.unread > 0"),
+                        style: [Absolute, Top(S0p5), Right(S1), Px(S1), Rounded(Full), TextSize(Xs), Bg(Theme("accent")), TextColor(Theme("text_on_accent"))],
+                    ),
+                ],
+            ),
+            (
+                id: "tl-tags",
+                name: "tags",
+                kind: Row,
+                style: [Wrap, Gap(S1), P(S2), BorderT(W2), BorderR(W1), BorderColor(Theme("border"))],
+                children: [
+                    (
+                        id: "tl-tag",
+                        name: "tag",
+                        kind: Text(Bind("tag.label")),
+                        repeat: Some((over: "props.tags", item: "tag")),
+                        style: [Px(S2), Rounded(Sm), Bg(Theme("surface"))],
+                    ),
+                ],
+            ),
+            (
+                id: "tl-note",
+                name: "note",
+                kind: Text(Bind("props.note")),
+                style: [W(Full), P(S2), AlignText(Center), Italic, TextColor(Theme("text_muted"))],
+            ),
+            (
+                id: "tl-corner",
+                name: "corner",
+                kind: Div,
+                style: [Absolute, Bottom(S1), Left(S1), W(Px(6.0)), H(Px(6.0)), Rounded(Full), Bg(Theme("success"))],
+            ),
+        ],
+    ),
+)

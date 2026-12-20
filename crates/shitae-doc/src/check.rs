@@ -157,6 +157,13 @@ fn check_node(node: &Node, scope: &mut Scope<PropType>, diagnostics: &mut Vec<Di
     for source in node.style_ops().filter_map(crate::StyleOp::expression) {
         expect_type(node, source, &[PropType::Int], "style", scope, diagnostics);
     }
+    let opaque_past = |op: &crate::StyleOp| matches!(op, crate::StyleOp::Opacity(101..));
+    if node.style_ops().any(opaque_past) {
+        diagnostics.push(Diagnostic {
+            node_id: node.id.clone(),
+            message: "opacity goes from 0 to 100".into(),
+        });
+    }
     if node.hover.iter().any(crate::StyleOp::scrolls) {
         diagnostics.push(Diagnostic {
             node_id: node.id.clone(),

@@ -1,0 +1,22 @@
+PASS click writes Italic
+PASS click writes Mono
+PASS click writes AlignText(Right)
+PASS click writes BorderB(W1)
+PASS click writes Shadow(Md)
+PASS click writes Pointer
+PASS click writes Opacity(80)
+PASS click writes Palette("thread.unread")
+PASS click writes H(Share("thread.unread"))
+PASS and nothing is removed
+PASS nine undos give the file back
+PASS nine redos give the edit back
+PASS a second click removes Italic
+PASS a second click removes Mono
+PASS a second click removes AlignText(Right)
+PASS a second click removes BorderB(W1)
+PASS a second click removes Shadow(Md)
+PASS a second click removes Pointer
+PASS mouse over: written to the hover style
+PASS mouse over: the base keeps its background
+PASS a placed layer stays put when selected (23x19+42+3, 23x19+42+3)
+PASS no edit was refused

@@ -12,3 +12,6 @@ a component panic ends the editor: yes
 the process is gone: yes
 the edit that led to it is kept: yes
 and offered at the next start: yes
+the document moved: its edits are offered there: yes
+restored: kept once, under the new path: yes
+restored: the old copy is gone: yes
